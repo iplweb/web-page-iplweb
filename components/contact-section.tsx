@@ -3,6 +3,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Mail, Phone, Calendar } from "lucide-react"
 import { useI18n } from "@/lib/i18n"
+import { BookingLink } from "@/components/booking-link"
 
 export function ContactSection() {
   const { t } = useI18n()
@@ -27,8 +28,7 @@ export function ContactSection() {
       titleKey: "contact.info.meeting",
       contentKey: "contact.info.meeting_link",
       isLink: true,
-      href: "https://calendly.com/mpasternak/",
-      external: true,
+      booking: true,
     },
   ]
 
@@ -45,14 +45,8 @@ export function ContactSection() {
             <div>
               <h3 className="text-2xl font-bold mb-6 text-center">{t("contact.info.title")}</h3>
               <div className="grid md:grid-cols-3 gap-6">
-                {contactInfo.map((info, index) => (
-                  <a
-                    key={index}
-                    href={info.href}
-                    className="block"
-                    target={info.external ? "_blank" : undefined}
-                    rel={info.external ? "noopener noreferrer" : undefined}
-                  >
+                {contactInfo.map((info, index) => {
+                  const card = (
                     <Card className="group hover:shadow-lg transition-all duration-300 h-full cursor-pointer">
                       <CardContent className="p-6 text-center">
                         <div className="flex flex-col items-center space-y-4">
@@ -68,8 +62,17 @@ export function ContactSection() {
                         </div>
                       </CardContent>
                     </Card>
-                  </a>
-                ))}
+                  )
+                  return info.booking ? (
+                    <BookingLink key={index} className="block" labels={{ title: t("contact.info.meeting_link") }}>
+                      {card}
+                    </BookingLink>
+                  ) : (
+                    <a key={index} href={info.href} className="block">
+                      {card}
+                    </a>
+                  )
+                })}
               </div>
             </div>
 
