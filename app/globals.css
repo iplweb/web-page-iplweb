@@ -127,3 +127,21 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Home: the tiles open one after another on load (clip wipe from the bottom). */
+@keyframes tile-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.tile-in {
+  animation: tile-in 0.9s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile-in {
+    animation: none;
+  }
+}

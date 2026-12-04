@@ -2,177 +2,185 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowUpRight, Mail, Phone } from "lucide-react"
 import { BookingLink } from "@/components/booking-link"
 import { COMPANY, COMPANY_LINE } from "@/lib/company"
 import { languagePath, useI18n, type Language } from "@/lib/i18n"
 
-// A business card that points to the working sites. Only facts that the sites
-// themselves show; screenshots in public/images/sites (refresh them when a site
-// changes noticeably).
+// A poster, not a portfolio: four colour fields in a grid, each in the colour of
+// its site, with the name set huge and cropped by the edge. The site's screenshot
+// sits under the colour as texture (public/images/sites), never in a frame.
+// Bottom right: who and how to reach. Only facts the sites themselves show.
 
-type Site = { host: string; image: string; title: string; text: string }
+type SiteId = "bpp" | "dspace" | "ai"
+type SiteCopy = { title: string; text: string; image: string }
 
 type Copy = {
   title: string
   lead: string
-  sitesTitle: string
-  sites: Site[]
-  visit: string
-  alsoTitle: string
-  custom: { title: string; text: string }
-  code: { title: string; text: string }
-  talks: { title: string; items: { title: string; url: string }[] }
-  aboutTitle: string
+  sites: Record<SiteId, SiteCopy>
+  order: SiteId[]
+  aboutName: string
   about: string
-  contactTitle: string
-  contactText: string
   book: string
   close: string
+  also: { before: string; custom: string; github: string; talks: string; after: string }
   privacy: string
   status: string
   switchTo: string
 }
 
-const TALKS_URLS = {
-  django: "https://www.youtube.com/watch?v=qh13aUh-EEs",
-  llm: "https://www.youtube.com/watch?v=8o6_JiRYMw0",
-}
-
 const COPY: Record<Language, Copy> = {
   pl: {
-    title: "Oprogramowanie dla uczelni, bibliotek i medycyny",
-    lead: "Michał Pasternak, IPL. Projektuję, wdrażam i utrzymuję systemy, na których pracują instytucje naukowe. Najprościej pokazać je na działających stronach:",
-    sitesTitle: "Serwisy",
-    sites: [
-      {
-        host: "bpp.iplweb.pl",
-        image: "/images/sites/bpp.webp",
+    title: "Systemy dla nauki i medycyny",
+    lead: "Uczelnie, biblioteki i szpitale. Od pomysłu, przez wdrożenie, po lata utrzymania.",
+    sites: {
+      bpp: {
         title: "Bibliografia Publikacji Pracowników",
-        text: "System do ewidencji dorobku naukowego uczelni i instytutów: wymiana danych z PBN, punkty, sloty i ewaluacja, raporty. Otwarty kod na licencji MIT, rozwijany od 2004 roku.",
+        text: "Dorobek naukowy uczelni: PBN, punkty, sloty, ewaluacja. Otwarty kod, rozwijany od 2004 roku.",
+        image: "/images/sites/bpp.webp",
       },
-      {
-        host: "dspace.iplweb.pl",
-        image: "/images/sites/dspace.webp",
+      dspace: {
         title: "Repozytoria DSpace",
-        text: "Instalacja DSpace 10, migracja ze starszych wersji i innych systemów, wygląd w barwach uczelni, dostępność WCAG i stała opieka nad repozytorium.",
+        text: "Instalacja DSpace 10, migracja, wygląd uczelni, WCAG i stała opieka.",
+        image: "/images/sites/dspace.webp",
       },
-      {
-        host: "ai.iplweb.pl",
+      ai: {
+        title: "AI w medycynie",
+        text: "Teksty medyczne i wsparcie decyzji w anestezjologii i intensywnej terapii.",
         image: "/images/sites/ai.webp",
-        title: "Sztuczna inteligencja w medycynie",
-        text: "Przetwarzanie tekstów medycznych i wsparcie decyzji w anestezjologii i intensywnej terapii.",
       },
-    ],
-    visit: "Otwórz",
-    alsoTitle: "Poza tym",
-    custom: {
-      title: "Oprogramowanie na zamówienie",
-      text: "Aplikacje internetowe i integracje w Pythonie i Django, dla instytucji i firm.",
     },
-    code: { title: "Otwarty kod", text: "Projekty i biblioteki na GitHubie:" },
-    talks: {
-      title: "Wystąpienia",
-      items: [
-        { title: "10 lat z Pythonem i Django", url: TALKS_URLS.django },
-        { title: "Duże modele językowe w medycynie i anestezjologii", url: TALKS_URLS.llm },
-      ],
-    },
-    aboutTitle: "Kto to robi",
+    order: ["bpp", "dspace", "ai"],
+    aboutName: "Michał Pasternak",
     about:
-      "Nazywam się Michał Pasternak. Pod marką iplweb prowadzę działalność informatyczną: systemy dla instytucji naukowych i bibliotek oraz rozwiązania IT dla medycyny, zwłaszcza anestezjologii.",
-    contactTitle: "Kontakt",
-    contactText: "Najszybciej przez krótką rozmowę online. Można też napisać albo zadzwonić.",
+      "Pod marką iplweb prowadzę działalność informatyczną: systemy dla instytucji naukowych i bibliotek oraz rozwiązania IT dla medycyny, zwłaszcza anestezjologii.",
     book: "Umów spotkanie",
     close: "Zamknij",
+    also: {
+      before: "Robię też ",
+      custom: "oprogramowanie na zamówienie w Pythonie i Django",
+      github: "otwarty kod na GitHubie",
+      talks: "wystąpienia",
+      after: ".",
+    },
     privacy: "Polityka prywatności",
     status: "Status usług",
     switchTo: "English",
   },
   en: {
-    title: "Software for universities, libraries and medicine",
-    lead: "Michał Pasternak, IPL (Poland). I design, implement and maintain systems that research institutions work with. The working sites show them best:",
-    sitesTitle: "Sites",
-    sites: [
-      {
-        host: "dspace.iplweb.pl",
-        image: "/images/sites/dspace-en.webp",
-        title: "DSpace repositories",
-        text: "DSpace 10 installation, migration from older versions and other systems, your institution's look, WCAG accessibility and ongoing repository support. In ten languages.",
-      },
-      {
-        host: "bpp.iplweb.pl",
+    title: "Systems for science and medicine",
+    lead: "Universities, libraries and hospitals. From the idea, through implementation, to years of maintenance.",
+    sites: {
+      bpp: {
+        title: "Employee Publications Bibliography",
+        text: "Research output for Polish universities: PBN, evaluation points and slots. Open source, developed since 2004. Site in Polish.",
         image: "/images/sites/bpp.webp",
-        title: "Employee Publications Bibliography (BPP)",
-        text: "A research output system for Polish universities and institutes: data exchange with the Polish Scholarly Bibliography (PBN), evaluation points and slots, reports. Open source (MIT), developed since 2004. The site is in Polish.",
       },
-      {
-        host: "ai.iplweb.pl",
-        image: "/images/sites/ai.webp",
-        title: "Artificial intelligence in medicine",
+      dspace: {
+        title: "DSpace repositories",
+        text: "DSpace 10 installation, migration, your institution's look, WCAG and ongoing support. In ten languages.",
+        image: "/images/sites/dspace-en.webp",
+      },
+      ai: {
+        title: "AI in medicine",
         text: "Medical text processing and decision support in anaesthesiology and intensive care.",
+        image: "/images/sites/ai.webp",
       },
-    ],
-    visit: "Open",
-    alsoTitle: "Also",
-    custom: {
-      title: "Custom software",
-      text: "Web applications and integrations in Python and Django, for institutions and companies.",
     },
-    code: { title: "Open source", text: "Projects and libraries on GitHub:" },
-    talks: {
-      title: "Talks (in Polish)",
-      items: [
-        { title: "10 years with Python and Django", url: TALKS_URLS.django },
-        { title: "Large language models in medicine and anaesthesiology", url: TALKS_URLS.llm },
-      ],
-    },
-    aboutTitle: "Who does it",
+    order: ["dspace", "bpp", "ai"],
+    aboutName: "Michał Pasternak",
     about:
-      "I am Michał Pasternak. Under the iplweb name I run a software business: systems for research institutions and libraries, and IT for medicine, especially anaesthesiology.",
-    contactTitle: "Contact",
-    contactText: "The quickest way is a short online call. You can also write or phone.",
+      "Under the iplweb name I run a software business in Poland: systems for research institutions and libraries, and IT for medicine, especially anaesthesiology.",
     book: "Book a call",
     close: "Close",
+    also: {
+      before: "I also write ",
+      custom: "custom software in Python and Django",
+      github: "open source on GitHub",
+      talks: "give talks (in Polish)",
+      after: ".",
+    },
     privacy: "Privacy policy (in Polish)",
     status: "Service status",
     switchTo: "Polski",
   },
 }
 
-const GITHUB = [
-  { name: "github.com/iplweb", url: "https://github.com/iplweb" },
-  { name: "github.com/mpasternak", url: "https://github.com/mpasternak" },
+// Each tile in its site's own colour. `blend` puts the screenshot into the colour:
+// multiply on light fields, an inverted screen on black.
+const LOOK: Record<SiteId, { host: string; word: string; field: string; ink: string; blend: string }> = {
+  bpp: {
+    host: "bpp.iplweb.pl",
+    word: "BPP",
+    field: "bg-[#F9992A]",
+    ink: "text-black",
+    blend: "mix-blend-multiply grayscale opacity-35",
+  },
+  dspace: {
+    host: "dspace.iplweb.pl",
+    word: "DSpace",
+    field: "bg-[#1F4FD1]",
+    ink: "text-white",
+    blend: "mix-blend-multiply grayscale opacity-50",
+  },
+  ai: {
+    host: "ai.iplweb.pl",
+    word: "AI",
+    field: "bg-black",
+    ink: "text-white",
+    blend: "mix-blend-screen invert grayscale opacity-35",
+  },
+}
+
+// Grid placement on wide screens: big tile top left, the rest around it,
+// contact bottom right.
+const PLACE = [
+  "lg:col-span-7 lg:row-span-1",
+  "lg:col-span-5 lg:row-span-1",
+  "lg:col-span-5 lg:row-span-1",
 ]
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const
-const eyebrow = "text-sm font-medium uppercase tracking-wider text-neutral-500"
-const link = "text-primary hover:underline underline-offset-4"
+const wide = { fontStretch: "125%" } as const
+const focus = "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-[-8px]"
 
-function SiteRow({ site, visit }: { site: Site; visit: string }) {
-  const url = `https://${site.host}`
+function SiteTile({ id, copy, index }: { id: SiteId; copy: SiteCopy; index: number }) {
+  const look = LOOK[id]
   return (
-    <article className="grid items-center gap-8 md:grid-cols-5 md:gap-12">
-      <a href={url} {...external} tabIndex={-1} aria-hidden className="group block md:col-span-3">
-        <div className="overflow-hidden rounded-xl border bg-white shadow-sm transition-shadow group-hover:shadow-md">
-          <div className="flex items-center gap-2 border-b bg-neutral-50 px-4 py-2.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-neutral-300" />
-            <span className="h-2.5 w-2.5 rounded-full bg-neutral-300" />
-            <span className="h-2.5 w-2.5 rounded-full bg-neutral-300" />
-            <span className="ml-3 truncate text-xs text-neutral-500">{site.host}</span>
-          </div>
-          <Image src={site.image} alt="" width={1200} height={750} className="block h-auto w-full" />
-        </div>
-      </a>
-      <div className="md:col-span-2">
-        <h3 className="text-2xl font-semibold text-neutral-900 text-balance">{site.title}</h3>
-        <p className="mt-3 leading-relaxed text-neutral-600 text-pretty">{site.text}</p>
-        <a href={url} {...external} className={`mt-5 inline-flex items-center gap-1 font-medium ${link}`}>
-          {visit} {site.host}
-          <ArrowUpRight className="h-4 w-4" aria-hidden />
-        </a>
+    <a
+      href={`https://${look.host}`}
+      {...external}
+      style={{ animationDelay: `${index * 140}ms` }}
+      className={`tile-in group relative isolate flex min-h-[62vh] flex-col overflow-hidden p-7 sm:p-10 lg:min-h-0 ${look.field} ${look.ink} ${focus} focus-visible:outline-current ${PLACE[index]}`}
+    >
+      <Image
+        src={copy.image}
+        alt=""
+        width={1200}
+        height={750}
+        sizes="(min-width: 1024px) 60vw, 100vw"
+        className={`pointer-events-none absolute -right-[38%] top-[9%] -z-10 w-[100%] max-w-none origin-top-left -rotate-[7deg] transition-transform duration-700 ease-out group-hover:-rotate-[4deg] group-hover:scale-[1.03] motion-reduce:transition-none ${look.blend}`}
+      />
+      <div className="flex items-start justify-between gap-6 text-sm font-medium">
+        <span>{look.host}</span>
+        <span aria-hidden className="text-2xl leading-none transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+          ↗
+        </span>
       </div>
-    </article>
+      <div className="mt-auto max-w-md pt-24">
+        <h2 className="text-2xl font-bold leading-tight sm:text-3xl" style={wide}>
+          {copy.title}
+        </h2>
+        <p className="mt-3 text-base leading-relaxed opacity-90">{copy.text}</p>
+      </div>
+      <span
+        aria-hidden
+        style={wide}
+        className="pointer-events-none mt-6 -mb-[0.2em] -ml-[0.06em] block select-none whitespace-nowrap font-black leading-[0.78] tracking-[-0.05em] text-[clamp(5.5rem,17vw,15rem)]"
+      >
+        {look.word}
+      </span>
+    </a>
   )
 }
 
@@ -181,144 +189,113 @@ export function Home() {
   const c = COPY[language]
   const other: Language = language === "pl" ? "en" : "pl"
   const labels = { title: c.book, close: c.close, language }
-  const button = "rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-700"
 
   return (
-    <div className="min-h-screen bg-white text-neutral-800">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <Link href={languagePath(language)} aria-label="iplweb">
+    <div className="min-h-screen bg-white font-[family-name:var(--font-archivo)] text-black">
+      <header className="flex items-center justify-between px-3 py-4 sm:px-5">
+        <Link href={languagePath(language)} aria-label="iplweb" className="rounded-sm focus-visible:outline focus-visible:outline-2">
           <Image src="/images/ipl-logo-poziome-small.png" alt="iplweb" width={160} height={50} className="h-8 w-auto" priority />
         </Link>
-        <nav className="flex items-center gap-5 text-sm">
-          <a
-            href={languagePath(other)}
-            hrefLang={other}
-            lang={other}
-            onClick={(event) => {
-              event.preventDefault()
-              setLanguage(other)
-            }}
-            className="text-neutral-600 hover:text-neutral-900"
-          >
-            {c.switchTo}
-          </a>
-          <BookingLink labels={labels} className={button}>
-            {c.book}
-          </BookingLink>
-        </nav>
+        <a
+          href={languagePath(other)}
+          hrefLang={other}
+          lang={other}
+          onClick={(event) => {
+            event.preventDefault()
+            setLanguage(other)
+          }}
+          className="rounded-sm text-sm font-medium underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2"
+        >
+          {c.switchTo}
+        </a>
       </header>
 
-      <main>
-        <section className="mx-auto max-w-6xl px-6 pb-16 pt-16 md:pt-24">
-          <h1 className="max-w-4xl text-4xl font-semibold tracking-tight text-neutral-900 text-balance md:text-6xl">
+      <main className="px-3 sm:px-5">
+        <div className="pb-8 pt-6 sm:pb-12 sm:pt-10">
+          <h1
+            style={wide}
+            className="max-w-[14ch] text-[clamp(2.75rem,7.5vw,7.5rem)] font-black leading-[0.9] tracking-[-0.035em]"
+          >
             {c.title}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-neutral-600 text-pretty">{c.lead}</p>
-        </section>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-neutral-700 sm:text-xl">{c.lead}</p>
+        </div>
 
-        <section aria-labelledby="serwisy" className="mx-auto max-w-6xl px-6 pb-24">
-          <h2 id="serwisy" className="sr-only">
-            {c.sitesTitle}
-          </h2>
-          <div className="space-y-16 md:space-y-20">
-            {c.sites.map((site) => (
-              <SiteRow key={site.host} site={site} visit={c.visit} />
-            ))}
-          </div>
-        </section>
+        <div className="grid gap-3 lg:h-[150vh] lg:max-h-[1400px] lg:min-h-[1000px] lg:grid-cols-12 lg:grid-rows-2">
+          {c.order.map((id, index) => (
+            <SiteTile key={id} id={id} copy={c.sites[id]} index={index} />
+          ))}
 
-        <section aria-labelledby="poza-tym" className="border-t bg-neutral-50">
-          <div className="mx-auto max-w-6xl px-6 py-20">
-            <h2 id="poza-tym" className={eyebrow}>
-              {c.alsoTitle}
-            </h2>
-            <div className="mt-8 grid gap-10 md:grid-cols-3">
-              <div>
-                <h3 className="font-semibold text-neutral-900">{c.custom.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-600">{c.custom.text}</p>
-              </div>
-              <div>
-                <h3 className="font-semibold text-neutral-900">{c.code.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-600">{c.code.text}</p>
-                <ul className="mt-2 space-y-1 text-sm">
-                  {GITHUB.map(({ name, url }) => (
-                    <li key={url}>
-                      <a href={url} {...external} className={link}>
-                        {name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3 className="font-semibold text-neutral-900">{c.talks.title}</h3>
-                <ul className="mt-2 space-y-2 text-sm">
-                  {c.talks.items.map(({ title, url }) => (
-                    <li key={url}>
-                      <a href={url} {...external} className={link}>
-                        {title}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-6xl px-6 py-20">
-          <div className="grid gap-12 md:grid-cols-2">
+          <section
+            aria-label={c.aboutName}
+            style={{ animationDelay: "420ms" }}
+            className="tile-in flex min-h-[62vh] flex-col bg-[#FFC52E] p-7 sm:p-10 lg:col-span-7 lg:min-h-0"
+          >
             <div className="flex items-start gap-5">
               <Image
                 src="/images/michal-pasternak-photo.jpg"
-                alt="Michał Pasternak"
+                alt=""
                 width={96}
                 height={114}
-                className="h-24 w-20 shrink-0 rounded-lg object-cover"
+                className="h-24 w-20 shrink-0 object-cover grayscale"
               />
-              <div>
-                <h2 className={eyebrow}>{c.aboutTitle}</h2>
-                <p className="mt-3 leading-relaxed text-neutral-600 text-pretty">{c.about}</p>
-              </div>
+              <p className="max-w-md text-base leading-relaxed">{c.about}</p>
             </div>
-            <div id="kontakt">
-              <h2 className={eyebrow}>{c.contactTitle}</h2>
-              <p className="mt-3 leading-relaxed text-neutral-600">{c.contactText}</p>
-              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <BookingLink labels={labels} className={button}>
+            <div className="mt-auto pt-16">
+              <p style={wide} className="text-[clamp(2.5rem,5.5vw,5.5rem)] font-black leading-[0.9] tracking-[-0.035em]">
+                {c.aboutName}
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 text-lg font-medium">
+                <BookingLink
+                  labels={labels}
+                  className="bg-black px-5 py-3 text-base text-[#FFC52E] transition-colors hover:bg-neutral-800 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-black"
+                >
                   {c.book}
                 </BookingLink>
-                <a href={`mailto:${COMPANY.email}`} className="inline-flex items-center gap-2 text-sm hover:text-primary">
-                  <Mail className="h-4 w-4" aria-hidden />
+                <a href={`mailto:${COMPANY.email}`} className="underline decoration-2 underline-offset-4 hover:no-underline">
                   {COMPANY.email}
                 </a>
                 <a
                   href={`tel:${COMPANY.phone.replace(/\s/g, "")}`}
-                  className="inline-flex items-center gap-2 text-sm hover:text-primary"
+                  className="underline decoration-2 underline-offset-4 hover:no-underline"
                 >
-                  <Phone className="h-4 w-4" aria-hidden />
                   {COMPANY.phone}
                 </a>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
+
+        <p className="max-w-3xl py-12 text-lg leading-relaxed text-neutral-700">
+          {c.also.before}
+          <span className="text-black">{c.also.custom}</span>,{" "}
+          <a href="https://github.com/iplweb" {...external} className="text-black underline decoration-2 underline-offset-4 hover:no-underline">
+            {c.also.github}
+          </a>{" "}
+          {language === "pl" ? "i " : "and "}
+          <a
+            href="https://www.youtube.com/watch?v=8o6_JiRYMw0"
+            {...external}
+            className="text-black underline decoration-2 underline-offset-4 hover:no-underline"
+          >
+            {c.also.talks}
+          </a>
+          {c.also.after}
+        </p>
       </main>
 
-      <footer className="border-t">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-8 text-sm text-neutral-500 md:flex-row md:justify-between">
-          <p>
-            © {new Date().getFullYear()} {COMPANY_LINE}
-          </p>
-          <p className="flex gap-5">
-            <Link href="/prywatnosc" className="hover:text-neutral-900">
-              {c.privacy}
-            </Link>
-            <a href="https://status.iplweb.pl" {...external} className="hover:text-neutral-900">
-              {c.status}
-            </a>
-          </p>
-        </div>
+      <footer className="flex flex-col gap-2 border-t border-neutral-200 px-3 py-6 text-sm text-neutral-600 sm:px-5 md:flex-row md:justify-between">
+        <p>
+          © {new Date().getFullYear()} {COMPANY_LINE}
+        </p>
+        <p className="flex gap-5">
+          <Link href="/prywatnosc" className="hover:text-black">
+            {c.privacy}
+          </Link>
+          <a href="https://status.iplweb.pl" {...external} className="hover:text-black">
+            {c.status}
+          </a>
+        </p>
       </footer>
     </div>
   )
