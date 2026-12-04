@@ -136,6 +136,7 @@ export const translations = {
     "footer.services": "Usługi",
     "footer.contact": "Kontakt",
     "footer.rights": "Wszystkie prawa zastrzeżone.",
+    "footer.privacy": "Polityka prywatności",
     "footer.service_status": "Status usług",
   },
   en: {
@@ -259,6 +260,7 @@ export const translations = {
     "footer.services": "Services",
     "footer.contact": "Contact",
     "footer.rights": "All rights reserved.",
+    "footer.privacy": "Privacy policy (in Polish)",
     "footer.service_status": "Service Status",
   },
 }

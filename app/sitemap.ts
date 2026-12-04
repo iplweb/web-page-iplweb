@@ -1,50 +1,11 @@
 import type { MetadataRoute } from "next"
+import { SITE_URL } from "@/lib/company"
 
+// Real pages only: anchors (#uslugi) are not separate pages for search engines,
+// and a build date on every entry would claim a change on every deploy.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://iplweb.pl"
-
   return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-      alternates: {
-        languages: {
-          pl: `${baseUrl}`,
-          en: `${baseUrl}`,
-        },
-      },
-    },
-    {
-      url: `${baseUrl}/#services`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/#portfolio`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/#presentations`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/#about`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/#contact`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
+    { url: SITE_URL, changeFrequency: "monthly", priority: 1 },
+    { url: `${SITE_URL}/prywatnosc`, changeFrequency: "yearly", priority: 0.2 },
   ]
 }

@@ -5,77 +5,66 @@ import { Analytics } from "@vercel/analytics/react"
 import "./globals.css"
 import ClientLayout from "./client-layout"
 import { Suspense } from "react"
+import { COMPANY, SITE_URL } from "@/lib/company"
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "iplweb - Custom Software Solutions | Python, Django, DSpace",
+    default: "iplweb – oprogramowanie dla uczelni, bibliotek i szpitali | BPP, DSpace, Python",
     template: "%s | iplweb",
   },
   description:
-    "Professional software development services specializing in Python, Django, DSpace repositories, and custom web applications. Expert solutions for libraries, universities, and research institutions.",
-  keywords: [
-    "Python development",
-    "Django",
-    "DSpace",
-    "custom software",
-    "web development",
-    "repository systems",
-    "BPP",
-    "software consulting",
-    "Lublin",
-    "Poland",
-  ],
+    "Michał Pasternak, IPL: systemy dla instytucji naukowych i bibliotek. Bibliografia Publikacji Pracowników (BPP), wdrożenia i opieka nad repozytoriami DSpace, oprogramowanie na zamówienie w Pythonie i Django, AI w medycynie.",
   authors: [{ name: "Michał Pasternak" }],
   creator: "Michał Pasternak",
-  publisher: "iplweb",
-  metadataBase: new URL("https://iplweb.pl"),
-  alternates: {
-    canonical: "/",
-    languages: {
-      pl: "/",
-      en: "/",
-    },
-  },
+  publisher: COMPANY.name,
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "pl_PL",
-    alternateLocale: ["en_US"],
-    url: "https://iplweb.pl",
+    url: "/",
     siteName: "iplweb",
-    title: "iplweb - Custom Software Solutions",
+    title: "iplweb – oprogramowanie dla uczelni, bibliotek i szpitali | BPP, DSpace, Python",
     description:
-      "Professional software development services specializing in Python, Django, DSpace repositories, and custom web applications.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "iplweb - Custom Software Solutions",
-      },
-    ],
+      "Michał Pasternak, IPL: systemy dla instytucji naukowych i bibliotek. Bibliografia Publikacji Pracowników (BPP), wdrożenia i opieka nad repozytoriami DSpace, oprogramowanie na zamówienie w Pythonie i Django, AI w medycynie.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "iplweb - Custom Software Solutions",
+    title: "iplweb – oprogramowanie dla uczelni, bibliotek i szpitali | BPP, DSpace, Python",
     description:
-      "Professional software development services specializing in Python, Django, DSpace repositories, and custom web applications.",
-    images: ["/og-image.png"],
+      "Michał Pasternak, IPL: systemy dla instytucji naukowych i bibliotek. Bibliografia Publikacji Pracowników (BPP), wdrożenia i opieka nad repozytoriami DSpace, oprogramowanie na zamówienie w Pythonie i Django, AI w medycynie.",
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
-  verification: {
-    google: "your-google-verification-code", // Replace with actual verification code
+}
+
+// What search engines read about the company. Only facts shown on the site.
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": `${SITE_URL}/#organization`,
+  name: COMPANY.name,
+  alternateName: "iplweb",
+  description:
+    "Michał Pasternak, IPL: systemy dla instytucji naukowych i bibliotek. Bibliografia Publikacji Pracowników (BPP), wdrożenia i opieka nad repozytoriami DSpace, oprogramowanie na zamówienie w Pythonie i Django, AI w medycynie.",
+  url: SITE_URL,
+  logo: `${SITE_URL}/images/ipl-logo-large.png`,
+  image: `${SITE_URL}/opengraph-image`,
+  telephone: COMPANY.phone,
+  email: COMPANY.email,
+  vatID: `PL${COMPANY.nip}`,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: COMPANY.street,
+    postalCode: COMPANY.postalCode,
+    addressCountry: "PL",
   },
-    generator: 'v0.app'
+  founder: { "@type": "Person", name: "Michał Pasternak" },
+  areaServed: { "@type": "Country", name: "Poland" },
+  sameAs: ["https://github.com/iplweb", "https://bpp.iplweb.pl", "https://dspace.iplweb.pl"],
 }
 
 export default function RootLayout({
@@ -92,45 +81,7 @@ export default function RootLayout({
           src="https://plausible.io/js/script.hash.outbound-links.js"
           strategy="afterInteractive"
         />
-        <Script
-          id="structured-data"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "ProfessionalService",
-              name: "iplweb",
-              description:
-                "Professional software development services specializing in Python, Django, DSpace repositories, and custom web applications.",
-              url: "https://iplweb.pl",
-              logo: "https://iplweb.pl/logo.png",
-              image: "https://iplweb.pl/og-image.png",
-              telephone: "+48-81-5375575",
-              email: "m+ipl@iplweb.pl",
-              address: {
-                "@type": "PostalAddress",
-                addressCountry: "PL",
-                addressLocality: "Lublin",
-              },
-              founder: {
-                "@type": "Person",
-                name: "Michał Pasternak",
-              },
-              areaServed: {
-                "@type": "Country",
-                name: "Poland",
-              },
-              serviceType: [
-                "Software Development",
-                "Web Development",
-                "Python Development",
-                "Django Development",
-                "DSpace Implementation",
-                "Custom Software Solutions",
-              ],
-            }),
-          }}
-        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }} />
       </head>
       <Suspense fallback={null}>
         <ClientLayout>

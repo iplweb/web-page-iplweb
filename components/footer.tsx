@@ -4,6 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Mail, Phone, Twitter } from "lucide-react"
 import { useI18n } from "@/lib/i18n"
+import { COMPANY_LINE } from "@/lib/company"
 
 export function Footer() {
   const { t } = useI18n()
@@ -140,7 +141,13 @@ export function Footer() {
         </div>
 
         <div className="border-t mt-12 pt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; 2025 iplweb. {t("footer.rights")}</p>
+          <p>{COMPANY_LINE}</p>
+          <p className="mt-2">
+            &copy; {new Date().getFullYear()} iplweb. {t("footer.rights")}{" "}
+            <Link href="/prywatnosc" className="underline underline-offset-4 hover:text-primary">
+              {t("footer.privacy")}
+            </Link>
+          </p>
         </div>
       </div>
     </footer>
