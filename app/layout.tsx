@@ -18,10 +18,11 @@ export const metadata: Metadata = {
   authors: [{ name: "Michał Pasternak" }],
   creator: "Michał Pasternak",
   publisher: COMPANY.name,
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", languages: { pl: "/", en: "/en", "x-default": "/" } },
   openGraph: {
     type: "website",
     locale: "pl_PL",
+    alternateLocale: ["en_GB"],
     url: "/",
     siteName: "iplweb",
     title: "iplweb – oprogramowanie dla uczelni, bibliotek i szpitali | BPP, DSpace, Python",

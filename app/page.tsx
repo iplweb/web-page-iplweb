@@ -1,25 +1,10 @@
-import { Header } from "@/components/header"
-import { HeroSection } from "@/components/hero-section"
-import { ServicesSection } from "@/components/services-section"
-import { PortfolioSection } from "@/components/portfolio-section"
-import { PresentationsSection } from "@/components/presentations-section"
-import { AboutSection } from "@/components/about-section"
-import { ContactSection } from "@/components/contact-section"
-import { Footer } from "@/components/footer"
+import { Home } from "@/components/home"
+import { I18nProvider } from "@/lib/i18n"
 
-export default function Home() {
+export default function Page() {
   return (
-    <div className="min-h-screen">
-      <Header />
-      <main>
-        <HeroSection />
-        <ServicesSection />
-        <PortfolioSection />
-        <PresentationsSection />
-        <AboutSection />
-        <ContactSection />
-      </main>
-      <Footer />
-    </div>
+    <I18nProvider language="pl">
+      <Home />
+    </I18nProvider>
   )
 }

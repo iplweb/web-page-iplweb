@@ -1,6 +1,7 @@
 "use client"
 
-import { useState, useEffect, useLayoutEffect, createContext, useContext, type ReactNode } from "react"
+import { createContext, useContext, type ReactNode } from "react"
+import { useRouter } from "next/navigation"
 
 export type Language = "pl" | "en"
 
@@ -265,37 +266,19 @@ export const translations = {
   },
 }
 
-function detectBrowserLanguage(): Language {
-  if (typeof window === "undefined") return "pl"
+// Set when the visitor switches language, so "/" stops redirecting them by browser language.
+export const LANGUAGE_COOKIE = "lang"
 
-  const browserLang = navigator.language.toLowerCase()
-  if (browserLang.startsWith("en")) return "en"
-  return "pl" // Default to Polish
-}
+export const languagePath = (lang: Language) => (lang === "en" ? "/en" : "/")
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  // Always start with "pl" to avoid hydration mismatch
-  const [language, setLanguage] = useState<Language>("pl")
-  const [isInitialized, setIsInitialized] = useState(false)
+// The language comes from the URL ("/" Polish, "/en" English), so the server
+// renders the page in that language and search engines index both versions.
+export function I18nProvider({ language, children }: { language: Language; children: ReactNode }) {
+  const router = useRouter()
 
-  // Use useLayoutEffect to check language before paint
-  useLayoutEffect(() => {
-    // Check localStorage for saved language preference
-    const savedLang = localStorage.getItem("language") as Language
-    if (savedLang && (savedLang === "pl" || savedLang === "en")) {
-      setLanguage(savedLang)
-    } else {
-      // Detect browser language
-      const detectedLang = detectBrowserLanguage()
-      setLanguage(detectedLang)
-      localStorage.setItem("language", detectedLang)
-    }
-    setIsInitialized(true)
-  }, [])
-
-  const handleSetLanguage = (lang: Language) => {
-    setLanguage(lang)
-    localStorage.setItem("language", lang)
+  const setLanguage = (lang: Language) => {
+    document.cookie = `${LANGUAGE_COOKIE}=${lang}; path=/; max-age=31536000; samesite=lax`
+    router.push(languagePath(lang) + window.location.hash)
   }
 
   const t = (key: string): string => {
@@ -303,13 +286,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <I18nContext.Provider value={{ language, setLanguage: handleSetLanguage, t }}>
-      <div style={{
-        opacity: isInitialized ? 1 : 0,
-        transition: 'opacity 0.1s ease-in-out'
-      }}>
-        {children}
-      </div>
+    <I18nContext.Provider value={{ language, setLanguage, t }}>
+      <div lang={language}>{children}</div>
     </I18nContext.Provider>
   )
 }

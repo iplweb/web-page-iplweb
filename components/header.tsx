@@ -4,12 +4,12 @@ import { Button } from "@/components/ui/button"
 import Image from "next/image"
 import Link from "next/link"
 import { LanguageSwitcher } from "@/components/language-switcher"
-import { useI18n } from "@/lib/i18n"
+import { languagePath, useI18n } from "@/lib/i18n"
 import { Menu, X } from "lucide-react"
 import { useState } from "react"
 
 export function Header() {
-  const { t } = useI18n()
+  const { t, language } = useI18n()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
   const scrollToSection = (sectionId: string) => {
@@ -30,7 +30,7 @@ export function Header() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center">
-            <Link href="/" className="flex items-center space-x-2">
+            <Link href={languagePath(language)} className="flex items-center space-x-2">
               <Image
                 src="/images/ipl-logo-poziome-large.png"
                 alt="iplweb Logo"

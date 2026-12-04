@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/prywatnosc" },
 }
 
-// Keep in step with what the site really loads (app/layout.tsx, components/booking-link.tsx, lib/i18n.tsx).
+// Keep in step with what the site really loads (app/layout.tsx, components/booking-link.tsx, lib/i18n.tsx, middleware.ts).
 const SECTIONS: { title: string; paragraphs: string[] }[] = [
   {
     title: "Administrator",
@@ -19,7 +19,8 @@ const SECTIONS: { title: string; paragraphs: string[] }[] = [
   {
     title: "Ciasteczka",
     paragraphs: [
-      "Strona nie zapisuje ciasteczek (cookies) i nie śledzi odwiedzających między stronami internetowymi. Dlatego nie wyświetlamy okna zgody na ciasteczka.",
+      "Strona zapisuje jedno ciasteczko, „lang”, i tylko wtedy, gdy przełączysz język strony. Pamięta ono wybór przez rok, żeby strona nie zmieniała języka według ustawień przeglądarki. Służy wyłącznie do działania funkcji, o którą sam prosisz, więc nie wymaga zgody.",
+      "Strona nie używa ciasteczek reklamowych ani analitycznych i nie śledzi odwiedzających między stronami internetowymi. Dlatego nie wyświetlamy okna zgody na ciasteczka.",
     ],
   },
   {
@@ -46,12 +47,6 @@ const SECTIONS: { title: string; paragraphs: string[] }[] = [
     paragraphs: [
       "Wiadomości e-mail trafiają do skrzynki obsługiwanej przez Google (Google Workspace). Korespondencję i rozmowy wykorzystujemy, aby odpowiedzieć i przygotować ofertę (art. 6 ust. 1 lit. b RODO) oraz utrzymywać kontakt (art. 6 ust. 1 lit. f RODO).",
       "Jeśli nie zawrzemy umowy, usuwamy korespondencję po 12 miesiącach. Gdy umowa dojdzie do skutku, przechowujemy ją przez czas umowy i okres wymagany przepisami, np. podatkowymi.",
-    ],
-  },
-  {
-    title: "Dane zapisane w przeglądarce",
-    paragraphs: [
-      "Strona zapamiętuje w pamięci Twojej przeglądarki (localStorage) wybrany język. Ta informacja nie jest wysyłana do nas ani nikomu innemu. Możesz ją usunąć w ustawieniach przeglądarki.",
     ],
   },
   {
