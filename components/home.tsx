@@ -142,6 +142,7 @@ const PLACE = [
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const
 const wide = { fontStretch: "125%" } as const
+const inline = "underline decoration-2 underline-offset-4 hover:no-underline"
 const focus = "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-[-8px]"
 
 function SiteTile({ id, copy, index }: { id: SiteId; copy: SiteCopy; index: number }) {
@@ -210,16 +211,10 @@ export function Home() {
         </a>
       </header>
 
-      <main className="px-3 sm:px-5">
-        <div className="pb-8 pt-6 sm:pb-12 sm:pt-10">
-          <h1
-            style={wide}
-            className="max-w-[14ch] text-[clamp(2.75rem,7.5vw,7.5rem)] font-black leading-[0.9] tracking-[-0.035em]"
-          >
-            {c.title}
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-neutral-700 sm:text-xl">{c.lead}</p>
-        </div>
+      <main className="px-3 pb-3 sm:px-5 sm:pb-5">
+        <h1 className="sr-only">
+          {c.title}. {c.lead}
+        </h1>
 
         <div className="grid gap-3 lg:h-[150vh] lg:max-h-[1400px] lg:min-h-[1000px] lg:grid-cols-12 lg:grid-rows-2">
           {c.order.map((id, index) => (
@@ -229,59 +224,54 @@ export function Home() {
           <section
             aria-label={c.aboutName}
             style={{ animationDelay: "420ms" }}
-            className="tile-in flex min-h-[62vh] flex-col bg-[#FFC52E] p-7 sm:p-10 lg:col-span-7 lg:min-h-0"
+            className="tile-in grid bg-[#FFC52E] sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:col-span-7"
           >
-            <div className="flex items-start gap-5">
+            <div className="relative aspect-[4/5] sm:aspect-auto">
               <Image
                 src="/images/michal-pasternak-photo.jpg"
                 alt=""
-                width={96}
-                height={114}
-                className="h-24 w-20 shrink-0 object-cover grayscale"
+                fill
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 40vw, 100vw"
+                className="object-cover object-top grayscale mix-blend-multiply"
               />
-              <p className="max-w-md text-base leading-relaxed">{c.about}</p>
             </div>
-            <div className="mt-auto pt-16">
-              <p style={wide} className="text-[clamp(2.5rem,5.5vw,5.5rem)] font-black leading-[0.9] tracking-[-0.035em]">
-                {c.aboutName}
+            <div className="flex flex-col p-7 sm:p-10">
+              <p className="max-w-md text-base leading-relaxed">{c.about}</p>
+              <p className="mt-4 max-w-md text-base leading-relaxed">
+                {c.also.before}
+                {c.also.custom},{" "}
+                <a href="https://github.com/iplweb" {...external} className={inline}>
+                  {c.also.github}
+                </a>{" "}
+                {language === "pl" ? "i " : "and "}
+                <a href="https://www.youtube.com/watch?v=8o6_JiRYMw0" {...external} className={inline}>
+                  {c.also.talks}
+                </a>
+                {c.also.after}
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 text-lg font-medium">
-                <BookingLink
-                  labels={labels}
-                  className="bg-black px-5 py-3 text-base text-[#FFC52E] transition-colors hover:bg-neutral-800 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-black"
-                >
-                  {c.book}
-                </BookingLink>
-                <a href={`mailto:${COMPANY.email}`} className="underline decoration-2 underline-offset-4 hover:no-underline">
-                  {COMPANY.email}
-                </a>
-                <a
-                  href={`tel:${COMPANY.phone.replace(/\s/g, "")}`}
-                  className="underline decoration-2 underline-offset-4 hover:no-underline"
-                >
-                  {COMPANY.phone}
-                </a>
+              <div className="mt-auto pt-12">
+                <p style={wide} className="text-[clamp(2.25rem,4.2vw,4.5rem)] font-black leading-[0.9] tracking-[-0.035em]">
+                  {c.aboutName}
+                </p>
+                <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4 text-lg font-medium">
+                  <BookingLink
+                    labels={labels}
+                    className="bg-black px-5 py-3 text-base text-[#FFC52E] transition-colors hover:bg-neutral-800 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-black"
+                  >
+                    {c.book}
+                  </BookingLink>
+                  <a href={`mailto:${COMPANY.email}`} className={inline}>
+                    {COMPANY.email}
+                  </a>
+                  <a href={`tel:${COMPANY.phone.replace(/\s/g, "")}`} className={inline}>
+                    {COMPANY.phone}
+                  </a>
+                </div>
               </div>
             </div>
           </section>
         </div>
 
-        <p className="max-w-3xl py-12 text-lg leading-relaxed text-neutral-700">
-          {c.also.before}
-          <span className="text-black">{c.also.custom}</span>,{" "}
-          <a href="https://github.com/iplweb" {...external} className="text-black underline decoration-2 underline-offset-4 hover:no-underline">
-            {c.also.github}
-          </a>{" "}
-          {language === "pl" ? "i " : "and "}
-          <a
-            href="https://www.youtube.com/watch?v=8o6_JiRYMw0"
-            {...external}
-            className="text-black underline decoration-2 underline-offset-4 hover:no-underline"
-          >
-            {c.also.talks}
-          </a>
-          {c.also.after}
-        </p>
       </main>
 
       <footer className="flex flex-col gap-2 border-t border-neutral-200 px-3 py-6 text-sm text-neutral-600 sm:px-5 md:flex-row md:justify-between">
