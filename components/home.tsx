@@ -149,11 +149,11 @@ const external = { target: "_blank", rel: "noopener noreferrer" } as const
 const eyebrow = "text-sm font-medium uppercase tracking-wider text-neutral-500"
 const link = "text-primary hover:underline underline-offset-4"
 
-function SiteRow({ site, visit, reverse }: { site: Site; visit: string; reverse: boolean }) {
+function SiteRow({ site, visit }: { site: Site; visit: string }) {
   const url = `https://${site.host}`
   return (
     <article className="grid items-center gap-8 md:grid-cols-5 md:gap-12">
-      <a href={url} {...external} tabIndex={-1} aria-hidden className={`group block md:col-span-3 ${reverse ? "md:order-2" : ""}`}>
+      <a href={url} {...external} tabIndex={-1} aria-hidden className="group block md:col-span-3">
         <div className="overflow-hidden rounded-xl border bg-white shadow-sm transition-shadow group-hover:shadow-md">
           <div className="flex items-center gap-2 border-b bg-neutral-50 px-4 py-2.5">
             <span className="h-2.5 w-2.5 rounded-full bg-neutral-300" />
@@ -220,9 +220,9 @@ export function Home() {
           <h2 id="serwisy" className="sr-only">
             {c.sitesTitle}
           </h2>
-          <div className="space-y-20 md:space-y-28">
-            {c.sites.map((site, index) => (
-              <SiteRow key={site.host} site={site} visit={c.visit} reverse={index % 2 === 1} />
+          <div className="space-y-16 md:space-y-20">
+            {c.sites.map((site) => (
+              <SiteRow key={site.host} site={site} visit={c.visit} />
             ))}
           </div>
         </section>
