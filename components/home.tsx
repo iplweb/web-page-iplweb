@@ -105,7 +105,7 @@ const COPY: Record<Language, Copy> = {
         image: "/images/sites/ai.webp",
       },
     },
-    order: ["dspace", "bpp", "ai"],
+    order: ["bpp", "dspace", "ai"],
     aboutName: "Michał Pasternak",
     about:
       "Under the iplweb name I run a software business in Poland: systems for research institutions and libraries, and IT for medicine, especially anaesthesiology.",
@@ -157,8 +157,8 @@ const LOOK: Record<SiteId, { host: string; word: string; field: string; ink: str
 // Grid placement on wide screens: big tile top left, the rest around it,
 // contact bottom right.
 const PLACE = [
-  "lg:col-span-7 lg:row-span-1",
-  "lg:col-span-5 lg:row-span-1",
+  "lg:col-span-8 lg:row-span-1",
+  "lg:col-span-4 lg:row-span-1",
   "lg:col-span-5 lg:row-span-1",
 ]
 
