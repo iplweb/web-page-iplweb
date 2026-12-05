@@ -5,6 +5,7 @@ import Link from "next/link"
 import { BookingLink } from "@/components/booking-link"
 import { COMPANY, COMPANY_LINE } from "@/lib/company"
 import { languagePath, useI18n, type Language } from "@/lib/i18n"
+import { PRIVACY_PATH } from "@/lib/privacy"
 
 // A poster, not a portfolio: four colour fields in a grid, each in the colour of
 // its site, with the name set huge and cropped by the edge. The site's screenshot
@@ -122,7 +123,7 @@ const COPY: Record<Language, Copy> = {
         ],
       },
     },
-    privacy: "Privacy policy (in Polish)",
+    privacy: "Privacy policy",
     status: "Service status",
     switchTo: "Polski",
   },
@@ -317,7 +318,7 @@ export function Home() {
           © {new Date().getFullYear()} {COMPANY_LINE}
         </p>
         <p className="flex gap-5">
-          <Link href="/prywatnosc" className="hover:text-black">
+          <Link href={PRIVACY_PATH[language]} className="hover:text-black">
             {c.privacy}
           </Link>
           <a href="https://status.iplweb.pl" {...external} className="hover:text-black">
