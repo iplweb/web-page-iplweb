@@ -72,7 +72,7 @@ const COPY: Record<Language, Copy> = {
     book: "Umów spotkanie",
     close: "Zamknij",
     also: {
-      custom: "Przed erą AI pisałem oprogramowanie na zamówienie w Pythonie i Django.",
+      custom: "Piszę też oprogramowanie na zamówienie: od pomysłu po lata utrzymania.",
       code: { title: "Otwarty kod", links: GITHUB },
       talks: {
         title: "Wystąpienia (przed erą AI)",
@@ -113,7 +113,7 @@ const COPY: Record<Language, Copy> = {
     book: "Book a call",
     close: "Close",
     also: {
-      custom: "Before the AI era, I wrote custom software in Python and Django.",
+      custom: "I also write custom software, from the first idea to years of maintenance.",
       code: { title: "Open source", links: GITHUB },
       talks: {
         title: "Talks (before the AI era)",
