@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect, useRef } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { BookingLink } from "@/components/booking-link"
@@ -175,7 +176,7 @@ function SiteTile({ id, copy, index }: { id: SiteId; copy: SiteCopy; index: numb
       href={`https://${look.host}`}
       {...external}
       style={{ animationDelay: `${index * 140}ms` }}
-      className={`tile-in group relative isolate flex min-h-[62vh] flex-col overflow-hidden p-7 sm:p-10 lg:min-h-0 lg:p-[clamp(1.25rem,3vh,2.5rem)] ${look.field} ${look.ink} ${focus} focus-visible:outline-current ${PLACE[index]}`}
+      className={`tile-in group relative isolate flex flex-col overflow-hidden p-7 sm:p-10 w-[85vw] max-w-[34rem] shrink-0 snap-start sm:w-[60vw] lg:w-auto lg:max-w-none lg:p-[clamp(1.25rem,3vh,2.5rem)] ${look.field} ${look.ink} ${focus} focus-visible:outline-current ${PLACE[index]}`}
     >
       <Image
         src={copy.image}
@@ -191,7 +192,7 @@ function SiteTile({ id, copy, index }: { id: SiteId; copy: SiteCopy; index: numb
           ↗
         </span>
       </div>
-      <div className="mt-auto max-w-md pt-24 lg:pt-6">
+      <div className="mt-auto max-w-md pt-6">
         <h2 className="text-2xl font-bold leading-tight sm:text-3xl lg:text-[clamp(1.25rem,min(2.2vw,3.4vh),3rem)]" style={wide}>
           {copy.title}
         </h2>
@@ -214,19 +215,56 @@ export function Home() {
   const other: Language = language === "pl" ? "en" : "pl"
   const labels = { title: c.book, close: c.close, language }
 
+  const switcher = (className: string) => (
+    <a
+      href={languagePath(other)}
+      hrefLang={other}
+      lang={other}
+      onClick={(event) => {
+        event.preventDefault()
+        setLanguage(other)
+      }}
+      className={className}
+    >
+      {c.switchTo}
+    </a>
+  )
+
+  // Below the wide layout the tiles form a horizontal strip: a mouse wheel
+  // scrolls it sideways instead of doing nothing.
+  const strip = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const element = strip.current
+    if (!element) return
+    const onWheel = (event: WheelEvent) => {
+      const sideways = element.scrollWidth > element.clientWidth
+      if (!sideways || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return
+      // Let the yellow tile scroll its own text first.
+      const inner = (event.target as HTMLElement).closest("section")
+      if (inner) {
+        const room = event.deltaY > 0 ? inner.scrollHeight - inner.clientHeight - inner.scrollTop : inner.scrollTop
+        if (room > 1) return
+      }
+      event.preventDefault()
+      element.scrollLeft += event.deltaY
+    }
+    element.addEventListener("wheel", onWheel, { passive: false })
+    return () => element.removeEventListener("wheel", onWheel)
+  }, [])
+
   return (
-    <div className="flex min-h-screen flex-col bg-white font-[family-name:var(--font-archivo)] text-black lg:h-dvh lg:min-h-[640px] lg:overflow-hidden">
-      <header className="flex shrink-0 items-center justify-between px-3 py-3 sm:px-5">
+    <div className="flex h-dvh flex-col overflow-hidden bg-white font-[family-name:var(--font-archivo)] text-black lg:min-h-[640px]">
+      <header className="hidden shrink-0 items-center justify-between px-3 py-3 sm:px-5 lg:flex">
         <Link href={languagePath(language)} aria-label="iplweb" className="rounded-sm focus-visible:outline focus-visible:outline-2">
           <Image src="/images/ipl-logo-poziome-small.png" alt="iplweb" width={160} height={50} className="h-8 w-auto" priority />
         </Link>
         <nav className="flex items-center gap-4 text-sm font-medium sm:gap-6">
-          <a href={`mailto:${COMPANY.email}`} className="hidden underline-offset-4 hover:underline md:inline">
+          <a href={`mailto:${COMPANY.email}`} className="underline-offset-4 hover:underline">
             {COMPANY.email}
           </a>
           <a
             href={`tel:${COMPANY.phone.replace(/\s/g, "")}`}
-            className="hidden whitespace-nowrap underline-offset-4 hover:underline md:inline"
+            className="whitespace-nowrap underline-offset-4 hover:underline"
           >
             {COMPANY.phone}
           </a>
@@ -236,27 +274,19 @@ export function Home() {
           >
             {c.book}
           </BookingLink>
-          <a
-            href={languagePath(other)}
-            hrefLang={other}
-            lang={other}
-            onClick={(event) => {
-              event.preventDefault()
-              setLanguage(other)
-            }}
-            className="rounded-sm text-sm font-medium underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2"
-          >
-            {c.switchTo}
-          </a>
+          {switcher("rounded-sm underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2")}
         </nav>
       </header>
 
-      <main className="px-3 sm:px-5 lg:min-h-0 lg:flex-1">
+      <main className="min-h-0 flex-1 lg:px-5">
         <h1 className="sr-only">
           {c.title}. {c.lead}
         </h1>
 
-        <div className="grid gap-3 lg:h-full lg:grid-cols-12 lg:grid-rows-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div
+          ref={strip}
+          className="flex h-full snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain p-3 [scrollbar-width:thin] lg:grid lg:snap-none lg:grid-cols-12 lg:grid-rows-[minmax(0,1fr)_minmax(0,1fr)] lg:overflow-visible lg:p-0"
+        >
           {c.order.map((id, index) => (
             <SiteTile key={id} id={id} copy={c.sites[id]} index={index} />
           ))}
@@ -264,18 +294,18 @@ export function Home() {
           <section
             aria-label={c.aboutName}
             style={{ animationDelay: "420ms" }}
-            className="tile-in grid bg-[#FFC52E] sm:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:col-span-7"
+            className="tile-in flex flex-col overflow-y-auto bg-[#FFC52E] lg:col-span-7 lg:grid lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:overflow-visible w-[85vw] max-w-[34rem] shrink-0 snap-start sm:w-[60vw] lg:w-auto lg:max-w-none"
           >
-            <div className="relative aspect-square sm:aspect-auto">
+            <div className="relative h-[30%] min-h-40 shrink-0 lg:h-auto">
               <Image
                 src="/images/michal-pasternak-photo.jpg"
                 alt=""
                 fill
                 sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 100vw"
-                className="object-cover object-top grayscale mix-blend-multiply"
+                className="object-cover object-[50%_22%] grayscale mix-blend-multiply"
               />
             </div>
-            <div className="flex flex-col p-7 sm:p-10 lg:min-h-0 lg:p-[clamp(1.25rem,3vh,2.5rem)] lg:text-[clamp(0.78rem,1.6vh,1.3rem)]">
+            <div className="flex flex-1 flex-col p-7 sm:p-10 lg:min-h-0 lg:p-[clamp(1.25rem,3vh,2.5rem)] lg:text-[clamp(0.78rem,1.6vh,1.3rem)]">
               <p className="max-w-md text-base leading-relaxed lg:text-[length:inherit]">{c.about}</p>
               <p className="mt-4 max-w-md text-base leading-relaxed lg:mt-[1.5vh] lg:text-[length:inherit]">{c.also.custom}</p>
               <div className="mt-6 grid max-w-md grid-cols-2 gap-6 text-sm lg:mt-[2vh] lg:text-[length:inherit]">
@@ -294,17 +324,32 @@ export function Home() {
                   </div>
                 ))}
               </div>
-              <div className="mt-auto pt-12 lg:pt-4">
+              <div className="mt-auto pt-8 lg:pt-4">
                 <p style={wide} className="text-[clamp(2.25rem,4.2vw,4.5rem)] lg:text-[clamp(1.6rem,min(3.6vw,5.5vh),6rem)] font-black leading-[0.9] tracking-[-0.035em]">
                   {c.aboutName}
                 </p>
-                <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4 text-lg font-medium md:hidden">
+                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-base font-medium lg:hidden">
+                  <BookingLink labels={labels} className="bg-black px-4 py-2 text-[#FFC52E]">
+                    {c.book}
+                  </BookingLink>
                   <a href={`mailto:${COMPANY.email}`} className={inline}>
                     {COMPANY.email}
                   </a>
                   <a href={`tel:${COMPANY.phone.replace(/\s/g, "")}`} className={inline}>
                     {COMPANY.phone}
                   </a>
+                </div>
+                <div className="mt-6 space-y-2 text-sm lg:hidden">
+                  <p>{COMPANY_LINE}</p>
+                  <p className="flex flex-wrap gap-x-5 gap-y-1">
+                    {switcher("underline underline-offset-4")}
+                    <Link href={PRIVACY_PATH[language]} className="underline underline-offset-4">
+                      {c.privacy}
+                    </Link>
+                    <a href="https://status.iplweb.pl" {...external} className="underline underline-offset-4">
+                      {c.status}
+                    </a>
+                  </p>
                 </div>
               </div>
             </div>
@@ -313,7 +358,7 @@ export function Home() {
 
       </main>
 
-      <footer className="flex shrink-0 flex-col gap-2 px-3 py-3 text-sm text-neutral-600 sm:px-5 md:flex-row md:justify-between">
+      <footer className="hidden shrink-0 justify-between gap-2 px-3 py-3 text-sm text-neutral-600 sm:px-5 lg:flex">
         <p>
           © {new Date().getFullYear()} {COMPANY_LINE}
         </p>
