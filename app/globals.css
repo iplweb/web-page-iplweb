@@ -137,8 +137,10 @@
     clip-path: inset(0 0 0 0);
   }
 }
+/* backwards, not both: once it has played the tile keeps no clip-path, so
+   nothing about the entrance can show again on hover or repaint. */
 .tile-in {
-  animation: tile-in 0.9s cubic-bezier(0.7, 0, 0.2, 1) both;
+  animation: tile-in 0.9s cubic-bezier(0.7, 0, 0.2, 1) backwards;
 }
 @media (prefers-reduced-motion: reduce) {
   .tile-in {

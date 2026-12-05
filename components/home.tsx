@@ -182,7 +182,7 @@ function SiteTile({ id, copy, index }: { id: SiteId; copy: SiteCopy; index: numb
         width={1200}
         height={750}
         sizes="(min-width: 1024px) 60vw, 100vw"
-        className={`pointer-events-none absolute -right-[42%] top-[5%] -z-10 w-[130%] max-w-none origin-top-left -rotate-[7deg] transition-transform duration-700 ease-out group-hover:-rotate-[4deg] group-hover:scale-[1.03] motion-reduce:transition-none ${look.blend}`}
+        className={`pointer-events-none absolute -right-[42%] top-[5%] -z-10 w-[130%] max-w-none origin-top-left -rotate-[7deg] ${look.blend}`}
       />
       <div className="flex items-start justify-between gap-6 text-sm font-medium">
         <span>{look.host}</span>
@@ -214,7 +214,7 @@ export function Home() {
   const labels = { title: c.book, close: c.close, language }
 
   return (
-    <div className="flex min-h-screen flex-col bg-white font-[family-name:var(--font-archivo)] text-black lg:h-dvh lg:min-h-[640px]">
+    <div className="flex min-h-screen flex-col bg-white font-[family-name:var(--font-archivo)] text-black lg:h-dvh lg:min-h-[640px] lg:overflow-hidden">
       <header className="flex shrink-0 items-center justify-between px-3 py-3 sm:px-5">
         <Link href={languagePath(language)} aria-label="iplweb" className="rounded-sm focus-visible:outline focus-visible:outline-2">
           <Image src="/images/ipl-logo-poziome-small.png" alt="iplweb" width={160} height={50} className="h-8 w-auto" priority />
