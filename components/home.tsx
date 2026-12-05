@@ -71,10 +71,10 @@ const COPY: Record<Language, Copy> = {
     book: "Umów spotkanie",
     close: "Zamknij",
     also: {
-      custom: "Robię też oprogramowanie na zamówienie w Pythonie i Django.",
+      custom: "Przed erą AI pisałem oprogramowanie na zamówienie w Pythonie i Django.",
       code: { title: "Otwarty kod", links: GITHUB },
       talks: {
-        title: "Wystąpienia",
+        title: "Wystąpienia (przed erą AI)",
         links: [
           { label: "10 lat z Pythonem i Django", url: TALKS.django },
           { label: "Modele językowe w medycynie", url: TALKS.llm },
@@ -112,10 +112,10 @@ const COPY: Record<Language, Copy> = {
     book: "Book a call",
     close: "Close",
     also: {
-      custom: "I also write custom software in Python and Django.",
+      custom: "Before the AI era, I wrote custom software in Python and Django.",
       code: { title: "Open source", links: GITHUB },
       talks: {
-        title: "Talks (in Polish)",
+        title: "Talks (before the AI era)",
         links: [
           { label: "10 years with Python and Django", url: TALKS.django },
           { label: "Language models in medicine", url: TALKS.llm },
