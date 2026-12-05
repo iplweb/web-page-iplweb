@@ -3,6 +3,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Home: the 2x2 poster grid needs both width and height; anything smaller
+   (a narrow or a low window) gets the horizontal strip. */
+@custom-variant poster (@media (width >= 64rem) and (height >= 40rem));
+
 :root {
   /* Updated color tokens to match IPLWeb brand colors - blue primary, yellow accent */
   --background: oklch(1 0 0);

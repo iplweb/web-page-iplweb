@@ -159,9 +159,9 @@ const LOOK: Record<SiteId, { host: string; word: string; field: string; ink: str
 // Grid placement on wide screens: big tile top left, the rest around it,
 // contact bottom right.
 const PLACE = [
-  "lg:col-span-8 lg:row-span-1",
-  "lg:col-span-4 lg:row-span-1",
-  "lg:col-span-5 lg:row-span-1",
+  "poster:col-span-8 poster:row-span-1",
+  "poster:col-span-4 poster:row-span-1",
+  "poster:col-span-5 poster:row-span-1",
 ]
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const
@@ -176,14 +176,14 @@ function SiteTile({ id, copy, index }: { id: SiteId; copy: SiteCopy; index: numb
       href={`https://${look.host}`}
       {...external}
       style={{ animationDelay: `${index * 140}ms` }}
-      className={`tile-in group relative isolate flex flex-col overflow-hidden p-7 sm:p-10 w-[85vw] max-w-[34rem] shrink-0 snap-start sm:w-[60vw] lg:w-auto lg:max-w-none lg:p-[clamp(1.25rem,3vh,2.5rem)] ${look.field} ${look.ink} ${focus} focus-visible:outline-current ${PLACE[index]}`}
+      className={`tile-in group relative isolate flex flex-col overflow-hidden p-7 sm:p-10 w-[85vw] max-w-[34rem] shrink-0 snap-start sm:w-[60vw] poster:w-auto poster:max-w-none poster:p-[clamp(1.25rem,3vh,2.5rem)] ${look.field} ${look.ink} ${focus} focus-visible:outline-current ${PLACE[index]}`}
     >
       <Image
         src={copy.image}
         alt=""
         width={1200}
         height={750}
-        sizes="(min-width: 1024px) 60vw, 100vw"
+        sizes="(min-width: 1024px) and (min-height: 640px) 60vw, 100vw"
         className={`pointer-events-none absolute -right-[42%] top-[5%] -z-10 w-[130%] max-w-none origin-top-left -rotate-[7deg] ${look.blend}`}
       />
       <div className="flex items-start justify-between gap-6 text-sm font-medium">
@@ -193,15 +193,15 @@ function SiteTile({ id, copy, index }: { id: SiteId; copy: SiteCopy; index: numb
         </span>
       </div>
       <div className="mt-auto max-w-md pt-6">
-        <h2 className="text-2xl font-bold leading-tight sm:text-3xl lg:text-[clamp(1.25rem,min(2.2vw,3.4vh),3rem)]" style={wide}>
+        <h2 className="text-2xl font-bold leading-tight sm:text-3xl poster:text-[clamp(1.25rem,min(2.2vw,3.4vh),3rem)]" style={wide}>
           {copy.title}
         </h2>
-        <p className="mt-3 text-base leading-relaxed opacity-90 lg:mt-2 lg:text-[clamp(0.8rem,1.8vh,1.35rem)]">{copy.text}</p>
+        <p className="mt-3 text-base leading-relaxed opacity-90 poster:mt-2 poster:text-[clamp(0.8rem,1.8vh,1.35rem)]">{copy.text}</p>
       </div>
       <span
         aria-hidden
         style={wide}
-        className="pointer-events-none mt-6 -mb-[0.2em] -ml-[0.06em] block select-none whitespace-nowrap font-black leading-[0.78] tracking-[-0.05em] text-[clamp(5.5rem,17vw,15rem)] lg:mt-3 lg:text-[clamp(4rem,min(15vw,22vh),20rem)]"
+        className="pointer-events-none mt-6 -mb-[0.2em] -ml-[0.06em] block select-none whitespace-nowrap font-black leading-[0.78] tracking-[-0.05em] text-[clamp(4.5rem,min(17vw,24vh),15rem)] poster:mt-3 poster:text-[clamp(4rem,min(15vw,22vh),20rem)]"
       >
         {look.word}
       </span>
@@ -253,8 +253,8 @@ export function Home() {
   }, [])
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden bg-white font-[family-name:var(--font-archivo)] text-black lg:min-h-[640px]">
-      <header className="hidden shrink-0 items-center justify-between px-3 py-3 sm:px-5 lg:flex">
+    <div className="flex h-dvh flex-col overflow-hidden bg-white font-[family-name:var(--font-archivo)] text-black">
+      <header className="hidden shrink-0 items-center justify-between px-3 py-3 sm:px-5 poster:flex">
         <Link href={languagePath(language)} aria-label="iplweb" className="rounded-sm focus-visible:outline focus-visible:outline-2">
           <Image src="/images/ipl-logo-poziome-small.png" alt="iplweb" width={160} height={50} className="h-8 w-auto" priority />
         </Link>
@@ -278,14 +278,14 @@ export function Home() {
         </nav>
       </header>
 
-      <main className="min-h-0 flex-1 lg:px-5">
+      <main className="min-h-0 flex-1 poster:px-5">
         <h1 className="sr-only">
           {c.title}. {c.lead}
         </h1>
 
         <div
           ref={strip}
-          className="flex h-full snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain p-3 [scrollbar-width:thin] lg:grid lg:snap-none lg:grid-cols-12 lg:grid-rows-[minmax(0,1fr)_minmax(0,1fr)] lg:overflow-visible lg:p-0"
+          className="flex h-full snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain p-3 [scrollbar-width:thin] poster:grid poster:snap-none poster:grid-cols-12 poster:grid-rows-[minmax(0,1fr)_minmax(0,1fr)] poster:overflow-visible poster:p-0"
         >
           {c.order.map((id, index) => (
             <SiteTile key={id} id={id} copy={c.sites[id]} index={index} />
@@ -294,21 +294,21 @@ export function Home() {
           <section
             aria-label={c.aboutName}
             style={{ animationDelay: "420ms" }}
-            className="tile-in flex flex-col overflow-y-auto bg-[#FFC52E] lg:col-span-7 lg:grid lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:overflow-visible w-[85vw] max-w-[34rem] shrink-0 snap-start sm:w-[60vw] lg:w-auto lg:max-w-none"
+            className="tile-in flex flex-col overflow-y-auto bg-[#FFC52E] poster:col-span-7 poster:grid poster:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] poster:overflow-visible w-[85vw] max-w-[34rem] shrink-0 snap-start sm:w-[60vw] poster:w-auto poster:max-w-none"
           >
-            <div className="relative h-[30%] min-h-40 shrink-0 lg:h-auto">
+            <div className="relative h-[30%] min-h-40 shrink-0 poster:h-auto">
               <Image
                 src="/images/michal-pasternak-photo.jpg"
                 alt=""
                 fill
-                sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 100vw"
+                sizes="(min-width: 1024px) and (min-height: 640px) 20vw, (min-width: 640px) 33vw, 100vw"
                 className="object-cover object-[50%_22%] grayscale mix-blend-multiply"
               />
             </div>
-            <div className="flex flex-1 flex-col p-7 sm:p-10 lg:min-h-0 lg:p-[clamp(1.25rem,3vh,2.5rem)] lg:text-[clamp(0.78rem,1.6vh,1.3rem)]">
-              <p className="max-w-md text-base leading-relaxed lg:text-[length:inherit]">{c.about}</p>
-              <p className="mt-4 max-w-md text-base leading-relaxed lg:mt-[1.5vh] lg:text-[length:inherit]">{c.also.custom}</p>
-              <div className="mt-6 grid max-w-md grid-cols-2 gap-6 text-sm lg:mt-[2vh] lg:text-[length:inherit]">
+            <div className="flex flex-1 flex-col p-7 sm:p-10 poster:min-h-0 poster:p-[clamp(1.25rem,3vh,2.5rem)] poster:text-[clamp(0.78rem,1.6vh,1.3rem)]">
+              <p className="max-w-md text-base leading-relaxed poster:text-[length:inherit]">{c.about}</p>
+              <p className="mt-4 max-w-md text-base leading-relaxed poster:mt-[1.5vh] poster:text-[length:inherit]">{c.also.custom}</p>
+              <div className="mt-6 grid max-w-md grid-cols-2 gap-6 text-sm poster:mt-[2vh] poster:text-[length:inherit]">
                 {[c.also.code, c.also.talks].map((group) => (
                   <div key={group.title}>
                     <p className="font-bold">{group.title}</p>
@@ -324,11 +324,11 @@ export function Home() {
                   </div>
                 ))}
               </div>
-              <div className="mt-auto pt-8 lg:pt-4">
-                <p style={wide} className="text-[clamp(2.25rem,4.2vw,4.5rem)] lg:text-[clamp(1.6rem,min(3.6vw,5.5vh),6rem)] font-black leading-[0.9] tracking-[-0.035em]">
+              <div className="mt-auto pt-8 poster:pt-4">
+                <p style={wide} className="text-[clamp(2.25rem,4.2vw,4.5rem)] poster:text-[clamp(1.6rem,min(3.6vw,5.5vh),6rem)] font-black leading-[0.9] tracking-[-0.035em]">
                   {c.aboutName}
                 </p>
-                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-base font-medium lg:hidden">
+                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-base font-medium poster:hidden">
                   <BookingLink labels={labels} className="bg-black px-4 py-2 text-[#FFC52E]">
                     {c.book}
                   </BookingLink>
@@ -339,7 +339,7 @@ export function Home() {
                     {COMPANY.phone}
                   </a>
                 </div>
-                <div className="mt-6 space-y-2 text-sm lg:hidden">
+                <div className="mt-6 space-y-2 text-sm poster:hidden">
                   <p>{COMPANY_LINE}</p>
                   <p className="flex flex-wrap gap-x-5 gap-y-1">
                     {switcher("underline underline-offset-4")}
@@ -358,7 +358,7 @@ export function Home() {
 
       </main>
 
-      <footer className="hidden shrink-0 justify-between gap-2 px-3 py-3 text-sm text-neutral-600 sm:px-5 lg:flex">
+      <footer className="hidden shrink-0 justify-between gap-2 px-3 py-3 text-sm text-neutral-600 sm:px-5 poster:flex">
         <p>
           © {new Date().getFullYear()} {COMPANY_LINE}
         </p>
