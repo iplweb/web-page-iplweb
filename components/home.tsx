@@ -219,18 +219,35 @@ export function Home() {
         <Link href={languagePath(language)} aria-label="iplweb" className="rounded-sm focus-visible:outline focus-visible:outline-2">
           <Image src="/images/ipl-logo-poziome-small.png" alt="iplweb" width={160} height={50} className="h-8 w-auto" priority />
         </Link>
-        <a
-          href={languagePath(other)}
-          hrefLang={other}
-          lang={other}
-          onClick={(event) => {
-            event.preventDefault()
-            setLanguage(other)
-          }}
-          className="rounded-sm text-sm font-medium underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2"
-        >
-          {c.switchTo}
-        </a>
+        <nav className="flex items-center gap-4 text-sm font-medium sm:gap-6">
+          <a href={`mailto:${COMPANY.email}`} className="hidden underline-offset-4 hover:underline md:inline">
+            {COMPANY.email}
+          </a>
+          <a
+            href={`tel:${COMPANY.phone.replace(/\s/g, "")}`}
+            className="hidden whitespace-nowrap underline-offset-4 hover:underline md:inline"
+          >
+            {COMPANY.phone}
+          </a>
+          <BookingLink
+            labels={labels}
+            className="bg-black px-4 py-2 text-white transition-colors hover:bg-neutral-800 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-black"
+          >
+            {c.book}
+          </BookingLink>
+          <a
+            href={languagePath(other)}
+            hrefLang={other}
+            lang={other}
+            onClick={(event) => {
+              event.preventDefault()
+              setLanguage(other)
+            }}
+            className="rounded-sm text-sm font-medium underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2"
+          >
+            {c.switchTo}
+          </a>
+        </nav>
       </header>
 
       <main className="px-3 sm:px-5 lg:min-h-0 lg:flex-1">
@@ -280,13 +297,7 @@ export function Home() {
                 <p style={wide} className="text-[clamp(2.25rem,4.2vw,4.5rem)] lg:text-[clamp(1.6rem,min(3.6vw,5.5vh),6rem)] font-black leading-[0.9] tracking-[-0.035em]">
                   {c.aboutName}
                 </p>
-                <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4 text-lg font-medium lg:mt-[2vh] lg:gap-x-5 lg:gap-y-2 lg:text-[clamp(0.85rem,1.9vh,1.4rem)]">
-                  <BookingLink
-                    labels={labels}
-                    className="bg-black px-5 py-3 text-base text-[#FFC52E] lg:px-4 lg:py-2 lg:text-[length:inherit] transition-colors hover:bg-neutral-800 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-black"
-                  >
-                    {c.book}
-                  </BookingLink>
+                <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4 text-lg font-medium md:hidden">
                   <a href={`mailto:${COMPANY.email}`} className={inline}>
                     {COMPANY.email}
                   </a>
