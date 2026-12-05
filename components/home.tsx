@@ -174,7 +174,7 @@ function SiteTile({ id, copy, index }: { id: SiteId; copy: SiteCopy; index: numb
       href={`https://${look.host}`}
       {...external}
       style={{ animationDelay: `${index * 140}ms` }}
-      className={`tile-in group relative isolate flex min-h-[62vh] flex-col overflow-hidden p-7 sm:p-10 lg:min-h-0 ${look.field} ${look.ink} ${focus} focus-visible:outline-current ${PLACE[index]}`}
+      className={`tile-in group relative isolate flex min-h-[62vh] flex-col overflow-hidden p-7 sm:p-10 lg:min-h-0 lg:p-[clamp(1.25rem,3vh,2.5rem)] ${look.field} ${look.ink} ${focus} focus-visible:outline-current ${PLACE[index]}`}
     >
       <Image
         src={copy.image}
@@ -190,16 +190,16 @@ function SiteTile({ id, copy, index }: { id: SiteId; copy: SiteCopy; index: numb
           ↗
         </span>
       </div>
-      <div className="mt-auto max-w-md pt-24">
-        <h2 className="text-2xl font-bold leading-tight sm:text-3xl" style={wide}>
+      <div className="mt-auto max-w-md pt-24 lg:pt-6">
+        <h2 className="text-2xl font-bold leading-tight sm:text-3xl lg:text-[clamp(1.25rem,min(2.2vw,3.4vh),3rem)]" style={wide}>
           {copy.title}
         </h2>
-        <p className="mt-3 text-base leading-relaxed opacity-90">{copy.text}</p>
+        <p className="mt-3 text-base leading-relaxed opacity-90 lg:mt-2 lg:text-[clamp(0.8rem,1.8vh,1.35rem)]">{copy.text}</p>
       </div>
       <span
         aria-hidden
         style={wide}
-        className="pointer-events-none mt-6 -mb-[0.2em] -ml-[0.06em] block select-none whitespace-nowrap font-black leading-[0.78] tracking-[-0.05em] text-[clamp(5.5rem,17vw,15rem)]"
+        className="pointer-events-none mt-6 -mb-[0.2em] -ml-[0.06em] block select-none whitespace-nowrap font-black leading-[0.78] tracking-[-0.05em] text-[clamp(5.5rem,17vw,15rem)] lg:mt-3 lg:text-[clamp(4rem,min(15vw,22vh),20rem)]"
       >
         {look.word}
       </span>
@@ -214,8 +214,8 @@ export function Home() {
   const labels = { title: c.book, close: c.close, language }
 
   return (
-    <div className="min-h-screen bg-white font-[family-name:var(--font-archivo)] text-black">
-      <header className="flex items-center justify-between px-3 py-4 sm:px-5">
+    <div className="flex min-h-screen flex-col bg-white font-[family-name:var(--font-archivo)] text-black lg:h-dvh lg:min-h-[640px]">
+      <header className="flex shrink-0 items-center justify-between px-3 py-3 sm:px-5">
         <Link href={languagePath(language)} aria-label="iplweb" className="rounded-sm focus-visible:outline focus-visible:outline-2">
           <Image src="/images/ipl-logo-poziome-small.png" alt="iplweb" width={160} height={50} className="h-8 w-auto" priority />
         </Link>
@@ -233,12 +233,12 @@ export function Home() {
         </a>
       </header>
 
-      <main className="px-3 pb-3 sm:px-5 sm:pb-5">
+      <main className="px-3 sm:px-5 lg:min-h-0 lg:flex-1">
         <h1 className="sr-only">
           {c.title}. {c.lead}
         </h1>
 
-        <div className="grid gap-3 lg:h-[150vh] lg:max-h-[1400px] lg:min-h-[1000px] lg:grid-cols-12 lg:grid-rows-2">
+        <div className="grid gap-3 lg:h-full lg:grid-cols-12 lg:grid-rows-[minmax(0,1fr)_minmax(0,1fr)]">
           {c.order.map((id, index) => (
             <SiteTile key={id} id={id} copy={c.sites[id]} index={index} />
           ))}
@@ -257,10 +257,10 @@ export function Home() {
                 className="object-cover object-top grayscale mix-blend-multiply"
               />
             </div>
-            <div className="flex flex-col p-7 sm:p-10">
-              <p className="max-w-md text-base leading-relaxed">{c.about}</p>
-              <p className="mt-4 max-w-md text-base leading-relaxed">{c.also.custom}</p>
-              <div className="mt-6 grid max-w-md grid-cols-2 gap-6 text-sm">
+            <div className="flex flex-col p-7 sm:p-10 lg:min-h-0 lg:p-[clamp(1.25rem,3vh,2.5rem)] lg:text-[clamp(0.78rem,1.6vh,1.3rem)]">
+              <p className="max-w-md text-base leading-relaxed lg:text-[length:inherit]">{c.about}</p>
+              <p className="mt-4 max-w-md text-base leading-relaxed lg:mt-[1.5vh] lg:text-[length:inherit]">{c.also.custom}</p>
+              <div className="mt-6 grid max-w-md grid-cols-2 gap-6 text-sm lg:mt-[2vh] lg:text-[length:inherit]">
                 {[c.also.code, c.also.talks].map((group) => (
                   <div key={group.title}>
                     <p className="font-bold">{group.title}</p>
@@ -276,14 +276,14 @@ export function Home() {
                   </div>
                 ))}
               </div>
-              <div className="mt-auto pt-12">
-                <p style={wide} className="text-[clamp(2.25rem,4.2vw,4.5rem)] font-black leading-[0.9] tracking-[-0.035em]">
+              <div className="mt-auto pt-12 lg:pt-4">
+                <p style={wide} className="text-[clamp(2.25rem,4.2vw,4.5rem)] lg:text-[clamp(1.6rem,min(3.6vw,5.5vh),6rem)] font-black leading-[0.9] tracking-[-0.035em]">
                   {c.aboutName}
                 </p>
-                <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4 text-lg font-medium">
+                <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4 text-lg font-medium lg:mt-[2vh] lg:gap-x-5 lg:gap-y-2 lg:text-[clamp(0.85rem,1.9vh,1.4rem)]">
                   <BookingLink
                     labels={labels}
-                    className="bg-black px-5 py-3 text-base text-[#FFC52E] transition-colors hover:bg-neutral-800 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-black"
+                    className="bg-black px-5 py-3 text-base text-[#FFC52E] lg:px-4 lg:py-2 lg:text-[length:inherit] transition-colors hover:bg-neutral-800 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-black"
                   >
                     {c.book}
                   </BookingLink>
@@ -301,7 +301,7 @@ export function Home() {
 
       </main>
 
-      <footer className="flex flex-col gap-2 border-t border-neutral-200 px-3 py-6 text-sm text-neutral-600 sm:px-5 md:flex-row md:justify-between">
+      <footer className="flex shrink-0 flex-col gap-2 px-3 py-3 text-sm text-neutral-600 sm:px-5 md:flex-row md:justify-between">
         <p>
           © {new Date().getFullYear()} {COMPANY_LINE}
         </p>
