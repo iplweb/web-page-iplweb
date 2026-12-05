@@ -23,10 +23,24 @@ type Copy = {
   about: string
   book: string
   close: string
-  also: { before: string; custom: string; github: string; talks: string; after: string }
+  also: {
+    custom: string
+    code: { title: string; links: { label: string; url: string }[] }
+    talks: { title: string; links: { label: string; url: string }[] }
+  }
   privacy: string
   status: string
   switchTo: string
+}
+
+const GITHUB = [
+  { label: "github.com/iplweb", url: "https://github.com/iplweb" },
+  { label: "github.com/mpasternak", url: "https://github.com/mpasternak" },
+]
+
+const TALKS = {
+  django: "https://www.youtube.com/watch?v=qh13aUh-EEs",
+  llm: "https://www.youtube.com/watch?v=8o6_JiRYMw0",
 }
 
 const COPY: Record<Language, Copy> = {
@@ -57,11 +71,15 @@ const COPY: Record<Language, Copy> = {
     book: "Umów spotkanie",
     close: "Zamknij",
     also: {
-      before: "Robię też ",
-      custom: "oprogramowanie na zamówienie w Pythonie i Django",
-      github: "otwarty kod na GitHubie",
-      talks: "wystąpienia",
-      after: ".",
+      custom: "Robię też oprogramowanie na zamówienie w Pythonie i Django.",
+      code: { title: "Otwarty kod", links: GITHUB },
+      talks: {
+        title: "Wystąpienia",
+        links: [
+          { label: "10 lat z Pythonem i Django", url: TALKS.django },
+          { label: "Modele językowe w medycynie", url: TALKS.llm },
+        ],
+      },
     },
     privacy: "Polityka prywatności",
     status: "Status usług",
@@ -94,11 +112,15 @@ const COPY: Record<Language, Copy> = {
     book: "Book a call",
     close: "Close",
     also: {
-      before: "I also write ",
-      custom: "custom software in Python and Django",
-      github: "open source on GitHub",
-      talks: "give talks (in Polish)",
-      after: ".",
+      custom: "I also write custom software in Python and Django.",
+      code: { title: "Open source", links: GITHUB },
+      talks: {
+        title: "Talks (in Polish)",
+        links: [
+          { label: "10 years with Python and Django", url: TALKS.django },
+          { label: "Language models in medicine", url: TALKS.llm },
+        ],
+      },
     },
     privacy: "Privacy policy (in Polish)",
     status: "Service status",
@@ -160,7 +182,7 @@ function SiteTile({ id, copy, index }: { id: SiteId; copy: SiteCopy; index: numb
         width={1200}
         height={750}
         sizes="(min-width: 1024px) 60vw, 100vw"
-        className={`pointer-events-none absolute -right-[38%] top-[9%] -z-10 w-[100%] max-w-none origin-top-left -rotate-[7deg] transition-transform duration-700 ease-out group-hover:-rotate-[4deg] group-hover:scale-[1.03] motion-reduce:transition-none ${look.blend}`}
+        className={`pointer-events-none absolute -right-[42%] top-[5%] -z-10 w-[130%] max-w-none origin-top-left -rotate-[7deg] transition-transform duration-700 ease-out group-hover:-rotate-[4deg] group-hover:scale-[1.03] motion-reduce:transition-none ${look.blend}`}
       />
       <div className="flex items-start justify-between gap-6 text-sm font-medium">
         <span>{look.host}</span>
@@ -224,31 +246,36 @@ export function Home() {
           <section
             aria-label={c.aboutName}
             style={{ animationDelay: "420ms" }}
-            className="tile-in grid bg-[#FFC52E] sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:col-span-7"
+            className="tile-in grid bg-[#FFC52E] sm:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:col-span-7"
           >
-            <div className="relative aspect-[4/5] sm:aspect-auto">
+            <div className="relative aspect-square sm:aspect-auto">
               <Image
                 src="/images/michal-pasternak-photo.jpg"
                 alt=""
                 fill
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 40vw, 100vw"
+                sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 100vw"
                 className="object-cover object-top grayscale mix-blend-multiply"
               />
             </div>
             <div className="flex flex-col p-7 sm:p-10">
               <p className="max-w-md text-base leading-relaxed">{c.about}</p>
-              <p className="mt-4 max-w-md text-base leading-relaxed">
-                {c.also.before}
-                {c.also.custom},{" "}
-                <a href="https://github.com/iplweb" {...external} className={inline}>
-                  {c.also.github}
-                </a>{" "}
-                {language === "pl" ? "i " : "and "}
-                <a href="https://www.youtube.com/watch?v=8o6_JiRYMw0" {...external} className={inline}>
-                  {c.also.talks}
-                </a>
-                {c.also.after}
-              </p>
+              <p className="mt-4 max-w-md text-base leading-relaxed">{c.also.custom}</p>
+              <div className="mt-6 grid max-w-md grid-cols-2 gap-6 text-sm">
+                {[c.also.code, c.also.talks].map((group) => (
+                  <div key={group.title}>
+                    <p className="font-bold">{group.title}</p>
+                    <ul className="mt-2 space-y-2">
+                      {group.links.map(({ label, url }) => (
+                        <li key={url}>
+                          <a href={url} {...external} className={inline}>
+                            {label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
               <div className="mt-auto pt-12">
                 <p style={wide} className="text-[clamp(2.25rem,4.2vw,4.5rem)] font-black leading-[0.9] tracking-[-0.035em]">
                   {c.aboutName}
