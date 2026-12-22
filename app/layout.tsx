@@ -1,6 +1,5 @@
 import type React from "react"
 import type { Metadata } from "next"
-import Script from "next/script"
 import { Analytics } from "@vercel/analytics/react"
 import "./globals.css"
 import ClientLayout from "./client-layout"
@@ -76,12 +75,6 @@ export default function RootLayout({
   return (
     <html lang="pl">
       <head>
-        <Script
-          defer
-          data-domain="iplweb.pl"
-          src="https://plausible.io/js/script.hash.outbound-links.js"
-          strategy="afterInteractive"
-        />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }} />
       </head>
       <Suspense fallback={null}>

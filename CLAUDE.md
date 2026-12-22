@@ -11,7 +11,6 @@ This is a Next.js 14 (App Router) website for iplweb - a custom software solutio
 - React 18 with TypeScript
 - Tailwind CSS 4 + shadcn/ui components
 - pnpm as package manager
-- Plausible Analytics for tracking
 - Vercel Analytics
 
 ## Development Commands
@@ -118,5 +117,5 @@ Components will be added to `components/ui/` based on `components.json` config
 - All user-facing text must be internationalized (never hardcode Polish/English strings)
 - The site is a single-page application - all sections on homepage with anchor navigation
 - TypeScript and ESLint errors won't block builds (but should still be fixed)
-- Analytics: Plausible (self-hosted at plausible.io) + Vercel Analytics
+- Analytics: Vercel Analytics
 - SEO is critical: maintain metadata, structured data, and sitemap when making changes

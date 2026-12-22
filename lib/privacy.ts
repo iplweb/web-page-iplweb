@@ -21,7 +21,7 @@ const PL: Section[] = [
   {
     title: "Statystyki odwiedzin",
     paragraphs: [
-      "Liczymy odwiedziny narzędziem Plausible Analytics (Plausible Insights OÜ, Estonia, serwery w UE) oraz Vercel Web Analytics (Vercel Inc., USA). Oba działają bez ciasteczek i pokazują nam tylko zbiorcze dane: które części strony są czytane, skąd przychodzą odwiedzający, z jakiego kraju i urządzenia. Nie łączymy tych danych z osobami.",
+      "Liczymy odwiedziny narzędziem Vercel Web Analytics (Vercel Inc., USA). Działa bez ciasteczek i pokazuje nam tylko zbiorcze dane: które części strony są czytane, skąd przychodzą odwiedzający, z jakiego kraju i urządzenia. Nie łączymy tych danych z osobami.",
       "Podstawą jest nasz prawnie uzasadniony interes, czyli wiedza, które treści są przydatne (art. 6 ust. 1 lit. f RODO).",
     ],
   },
@@ -70,7 +70,7 @@ const EN: Section[] = [
   {
     title: "Visit statistics",
     paragraphs: [
-      "We count visits with Plausible Analytics (Plausible Insights OÜ, Estonia, servers in the EU) and Vercel Web Analytics (Vercel Inc., USA). Both work without cookies and show us only aggregate data: which parts of the site are read, where visitors come from, and from which country and device. We do not link this data to individuals.",
+      "We count visits with Vercel Web Analytics (Vercel Inc., USA). It works without cookies and shows us only aggregate data: which parts of the site are read, where visitors come from, and from which country and device. We do not link this data to individuals.",
       "The legal basis is our legitimate interest in knowing which content is useful (Art. 6(1)(f) GDPR).",
     ],
   },
@@ -106,14 +106,14 @@ export const PRIVACY: Record<Language, { title: string; description: string; upd
   pl: {
     title: "Polityka prywatności",
     description: "Jakie dane zbiera strona iplweb.pl, po co i jak długo je przechowujemy.",
-    updated: "Stan na 5 grudnia 2026 r.",
+    updated: "Stan na 22 grudnia 2026 r.",
     back: "← iplweb.pl",
     sections: PL,
   },
   en: {
     title: "Privacy policy",
     description: "What data iplweb.pl collects, why, and how long we keep it.",
-    updated: "As of 5 December 2026",
+    updated: "As of 22 December 2026",
     back: "← iplweb.pl/en",
     sections: EN,
   },
