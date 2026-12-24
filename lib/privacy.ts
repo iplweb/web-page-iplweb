@@ -21,7 +21,7 @@ const PL: Section[] = [
   {
     title: "Statystyki odwiedzin",
     paragraphs: [
-      "Liczymy odwiedziny narzędziem Vercel Web Analytics (Vercel Inc., USA). Działa bez ciasteczek i pokazuje nam tylko zbiorcze dane: które części strony są czytane, skąd przychodzą odwiedzający, z jakiego kraju i urządzenia. Nie łączymy tych danych z osobami.",
+      "Liczymy odwiedziny narzędziem Vercel Web Analytics (Vercel Inc., USA). Działa bez ciasteczek i pokazuje nam tylko zbiorcze dane: które części strony są czytane, skąd przychodzą odwiedzający, z jakiego kraju i urządzenia. Liczymy też kliknięcia przycisków i linków, np. „Umów rozmowę” albo e-mail: sam fakt kliknięcia i stronę. Nie łączymy tych danych z osobami.",
       "Podstawą jest nasz prawnie uzasadniony interes, czyli wiedza, które treści są przydatne (art. 6 ust. 1 lit. f RODO).",
     ],
   },
@@ -70,7 +70,7 @@ const EN: Section[] = [
   {
     title: "Visit statistics",
     paragraphs: [
-      "We count visits with Vercel Web Analytics (Vercel Inc., USA). It works without cookies and shows us only aggregate data: which parts of the site are read, where visitors come from, and from which country and device. We do not link this data to individuals.",
+      "We count visits with Vercel Web Analytics (Vercel Inc., USA). It works without cookies and shows us only aggregate data: which parts of the site are read, where visitors come from, and from which country and device. We also count clicks on buttons and links, such as “Book a call” or e-mail: only the click and the page. We do not link this data to individuals.",
       "The legal basis is our legitimate interest in knowing which content is useful (Art. 6(1)(f) GDPR).",
     ],
   },

@@ -1,6 +1,7 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Analytics } from "@vercel/analytics/react"
+import { SiteEvents } from "@/components/site-events"
 import "./globals.css"
 import ClientLayout from "./client-layout"
 import { Suspense } from "react"
@@ -81,6 +82,7 @@ export default function RootLayout({
         <ClientLayout>
           {children}
           <Analytics />
+          <SiteEvents />
         </ClientLayout>
       </Suspense>
     </html>
