@@ -30,7 +30,7 @@ export function SimulatorsPage({ language }: { language: Language }) {
       </header>
       <main className="flex min-h-0 flex-1 flex-col px-3 poster:px-5">
         <h1 className="sr-only">{page.title}</h1>
-        <div className="grid min-h-0 flex-1 gap-3 poster:grid-cols-3">
+        <div className="grid min-h-0 flex-1 gap-3 poster:grid-cols-4">
           {page.sims.map((sim, index) => (
             <Tile key={sim.host} href={sim.href} label={sim.host} copy={sim.copy} look={sim.look} index={index} event={sim.event} className="!w-auto !max-w-none min-h-[70vh] poster:min-h-0" />
           ))}
