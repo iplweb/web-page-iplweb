@@ -1,0 +1,71 @@
+import type { Language } from "@/lib/i18n"
+import type { TileCopy, TileLook } from "@/components/tile"
+
+export const SIMULATORS_PATH: Record<Language, string> = { pl: "/symulatory", en: "/en/simulators" }
+
+type Sim = { href: string; host: string; event: string; look: TileLook; copy: TileCopy }
+
+export const SIMULATORS: Record<Language, { title: string; description: string; lead: string; back: string; switchTo: string; sims: Sim[] }> = {
+  pl: {
+    title: "Symulatory dla anestezjologii i intensywnej terapii",
+    description: "Bezpłatne symulatory w przeglądarce: pomiar rzutu serca (PiCCO, LiDCO, FloTrac i metody nieinwazyjne) oraz rekrutacja pęcherzyków w ARDS. Modele 3D, kardiomonitor, dźwięk.",
+    lead: "Do nauki, nie do leczenia. Działają w przeglądarce, bez konta.",
+    back: "iplweb.pl",
+    switchTo: "English",
+    sims: [
+      {
+        href: "https://rzut-serca.iplweb.pl",
+        host: "rzut-serca.iplweb.pl",
+        event: "Symulator: rzut serca",
+        look: { word: "CO", field: "bg-[#E5352B]", ink: "text-white", blend: "mix-blend-multiply grayscale opacity-45" },
+        copy: {
+          title: "Pomiar rzutu serca",
+          text: "Serce i krążenie w 3D, kardiomonitor, PiCCO, LiDCO, FloTrac i metody nieinwazyjne, każda ze swoim błędem. Płyny, katecholaminy, test PLR.",
+          image: "/images/sites/rzut-serca.webp",
+        },
+      },
+      {
+        href: "https://ards.iplweb.pl",
+        host: "ards.iplweb.pl",
+        event: "Symulator: ARDS",
+        look: { word: "ARDS", field: "bg-[#1F4FD1]", ink: "text-white", blend: "mix-blend-multiply grayscale opacity-50" },
+        copy: {
+          title: "Rekrutacja pęcherzyków w ARDS",
+          text: "Pęcherzyki w 3D, respirator i kardiomonitor. PEEP, manewry rekrutacyjne, pozycja na brzuchu i najważniejsze badania.",
+          image: "/images/sites/ards.webp",
+        },
+      },
+    ],
+  },
+  en: {
+    title: "Simulators for anaesthesia and intensive care",
+    description: "Free browser simulators: cardiac output monitoring (PiCCO, LiDCO, FloTrac and non-invasive methods) and alveolar recruitment in ARDS. 3D models, bedside monitor, sound.",
+    lead: "For teaching, not for treatment. They run in the browser, no account needed.",
+    back: "iplweb.pl",
+    switchTo: "Polski",
+    sims: [
+      {
+        href: "https://rzut-serca.iplweb.pl/en/",
+        host: "rzut-serca.iplweb.pl",
+        event: "Symulator: rzut serca",
+        look: { word: "CO", field: "bg-[#E5352B]", ink: "text-white", blend: "mix-blend-multiply grayscale opacity-45" },
+        copy: {
+          title: "Cardiac output monitoring",
+          text: "Heart and circulation in 3D, a bedside monitor, PiCCO, LiDCO, FloTrac and non-invasive methods, each with its own error. Fluids, catecholamines, passive leg raising.",
+          image: "/images/sites/rzut-serca.webp",
+        },
+      },
+      {
+        href: "https://ards.iplweb.pl",
+        host: "ards.iplweb.pl",
+        event: "Symulator: ARDS",
+        look: { word: "ARDS", field: "bg-[#1F4FD1]", ink: "text-white", blend: "mix-blend-multiply grayscale opacity-50" },
+        copy: {
+          title: "Alveolar recruitment in ARDS",
+          text: "Alveoli in 3D, a ventilator and a bedside monitor. PEEP, recruitment manoeuvres, prone position and the key trials. Site in Polish.",
+          image: "/images/sites/ards.webp",
+        },
+      },
+    ],
+  },
+}
