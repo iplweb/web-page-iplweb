@@ -8,7 +8,7 @@ type Sim = { href: string; host: string; event: string; look: TileLook; copy: Ti
 export const SIMULATORS: Record<Language, { title: string; description: string; lead: string; back: string; switchTo: string; sims: Sim[] }> = {
   pl: {
     title: "Symulatory dla anestezjologii i intensywnej terapii",
-    description: "Bezpłatne symulatory w przeglądarce: pomiar rzutu serca (PiCCO, LiDCO, FloTrac i metody nieinwazyjne) oraz rekrutacja pęcherzyków w ARDS. Modele 3D, kardiomonitor, dźwięk.",
+    description: "Bezpłatne symulatory w przeglądarce: pomiar rzutu serca (PiCCO, LiDCO, FloTrac i metody nieinwazyjne), rekrutacja pęcherzyków w ARDS oraz CRRT (CVVHDF z cytrynianem). Modele 3D, kardiomonitor, dźwięk.",
     lead: "Do nauki, nie do leczenia. Działają w przeglądarce, bez konta.",
     back: "iplweb.pl",
     switchTo: "English",
@@ -35,11 +35,22 @@ export const SIMULATORS: Record<Language, { title: string; description: string; 
           image: "/images/sites/ards.webp",
         },
       },
+      {
+        href: "https://crrt.iplweb.pl",
+        host: "crrt.iplweb.pl",
+        event: "Symulator: CRRT",
+        look: { word: "CRRT", field: "bg-[#0D6B87]", ink: "text-white", blend: "mix-blend-multiply grayscale opacity-50" },
+        copy: {
+          title: "CRRT: CVVHDF z cytrynianem",
+          text: "Aparat, filtr i worki. Hiponatremia, hipernatremia, hiperkaliemia: zmieniasz skład worków i widzisz na wykresach, co dzieje się u pacjenta. Alarmy z dźwiękiem.",
+          image: "/images/sites/crrt.webp",
+        },
+      },
     ],
   },
   en: {
     title: "Simulators for anaesthesia and intensive care",
-    description: "Free browser simulators: cardiac output monitoring (PiCCO, LiDCO, FloTrac and non-invasive methods) and alveolar recruitment in ARDS. 3D models, bedside monitor, sound.",
+    description: "Free browser simulators: cardiac output monitoring (PiCCO, LiDCO, FloTrac and non-invasive methods), alveolar recruitment in ARDS and CRRT (CVVHDF with citrate). 3D models, bedside monitor, sound.",
     lead: "For teaching, not for treatment. They run in the browser, no account needed.",
     back: "iplweb.pl",
     switchTo: "Polski",
@@ -64,6 +75,17 @@ export const SIMULATORS: Record<Language, { title: string; description: string; 
           title: "Alveolar recruitment in ARDS",
           text: "Alveoli in 3D, a ventilator and a bedside monitor. PEEP, recruitment manoeuvres, prone position and the key trials. Site in Polish.",
           image: "/images/sites/ards.webp",
+        },
+      },
+      {
+        href: "https://crrt.iplweb.pl/en/",
+        host: "crrt.iplweb.pl",
+        event: "Symulator: CRRT",
+        look: { word: "CRRT", field: "bg-[#0D6B87]", ink: "text-white", blend: "mix-blend-multiply grayscale opacity-50" },
+        copy: {
+          title: "CRRT: CVVHDF with citrate",
+          text: "Machine, filter and bags. Hyponatraemia, hypernatraemia, hyperkalaemia: change the bag composition and watch the patient respond on the charts. Audible alarms.",
+          image: "/images/sites/crrt.webp",
         },
       },
     ],

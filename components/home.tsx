@@ -71,7 +71,7 @@ const COPY: Record<Language, Copy> = {
     },
     sims: {
       title: "Symulatory dla anestezjologii",
-      text: "Serce, płuca i monitor w 3D. Do nauki, nie do leczenia.",
+      text: "Serce, płuca i nerka zastępcza. Do nauki, nie do leczenia.",
       image: "/images/sites/sim.webp",
     },
     order: ["bpp", "dspace", "ai"],
@@ -117,7 +117,7 @@ const COPY: Record<Language, Copy> = {
     },
     sims: {
       title: "Simulators for anaesthesia",
-      text: "Heart, lungs and a bedside monitor in 3D. For teaching, not for treatment.",
+      text: "Heart, lungs and renal replacement. For teaching, not for treatment.",
       image: "/images/sites/sim.webp",
     },
     order: ["bpp", "dspace", "ai"],
@@ -177,7 +177,7 @@ const PLACE = [
   "poster:col-span-3 poster:row-span-1",
 ]
 
-// The simulators tile leads to a page of its own (two sites, one tile).
+// The simulators tile leads to a page of its own (three sites, one tile).
 const SIM_LOOK = { word: "SIM", field: "bg-[#E5352B]", ink: "text-white", blend: "mix-blend-multiply grayscale opacity-45" }
 
 const inline = "underline decoration-2 underline-offset-4 hover:no-underline"
