@@ -7,6 +7,8 @@ import { BookingLink } from "@/components/booking-link"
 import { COMPANY, COMPANY_LINE } from "@/lib/company"
 import { languagePath, useI18n, type Language } from "@/lib/i18n"
 import { PRIVACY_PATH } from "@/lib/privacy"
+import { SIMULATORS_PATH } from "@/lib/simulators"
+import { Tile, external, wide } from "@/components/tile"
 
 // A poster, not a portfolio: four colour fields in a grid, each in the colour of
 // its site, with the name set huge and cropped by the edge. The site's screenshot
@@ -20,6 +22,7 @@ type Copy = {
   title: string
   lead: string
   sites: Record<SiteId, SiteCopy>
+  sims: SiteCopy
   order: SiteId[]
   aboutName: string
   about: string
@@ -66,6 +69,11 @@ const COPY: Record<Language, Copy> = {
         image: "/images/sites/ai.webp",
       },
     },
+    sims: {
+      title: "Symulatory dla anestezjologii",
+      text: "Serce, płuca i monitor w 3D. Do nauki, nie do leczenia.",
+      image: "/images/sites/sim.webp",
+    },
     order: ["bpp", "dspace", "ai"],
     aboutName: "Michał Pasternak",
     about:
@@ -106,6 +114,11 @@ const COPY: Record<Language, Copy> = {
         text: "Medical text processing and decision support in anaesthesiology and intensive care.",
         image: "/images/sites/ai.webp",
       },
+    },
+    sims: {
+      title: "Simulators for anaesthesia",
+      text: "Heart, lungs and a bedside monitor in 3D. For teaching, not for treatment.",
+      image: "/images/sites/sim.webp",
     },
     order: ["bpp", "dspace", "ai"],
     aboutName: "Michał Pasternak",
@@ -161,53 +174,13 @@ const LOOK: Record<SiteId, { host: string; word: string; field: string; ink: str
 const PLACE = [
   "poster:col-span-8 poster:row-span-1",
   "poster:col-span-4 poster:row-span-1",
-  "poster:col-span-5 poster:row-span-1",
+  "poster:col-span-3 poster:row-span-1",
 ]
 
-const external = { target: "_blank", rel: "noopener noreferrer" } as const
-const wide = { fontStretch: "125%" } as const
-const inline = "underline decoration-2 underline-offset-4 hover:no-underline"
-const focus = "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-[-8px]"
+// The simulators tile leads to a page of its own (two sites, one tile).
+const SIM_LOOK = { word: "SIM", field: "bg-[#E5352B]", ink: "text-white", blend: "mix-blend-multiply grayscale opacity-45" }
 
-function SiteTile({ id, copy, index }: { id: SiteId; copy: SiteCopy; index: number }) {
-  const look = LOOK[id]
-  return (
-    <a
-      href={`https://${look.host}`}
-      {...external}
-      style={{ animationDelay: `${index * 140}ms` }}
-      className={`tile-in group relative isolate flex flex-col overflow-hidden p-7 sm:p-10 w-[85vw] max-w-[34rem] shrink-0 snap-start sm:w-[60vw] poster:w-auto poster:max-w-none poster:p-[clamp(1.25rem,3vh,2.5rem)] ${look.field} ${look.ink} ${focus} focus-visible:outline-current ${PLACE[index]}`}
-    >
-      <Image
-        src={copy.image}
-        alt=""
-        width={1200}
-        height={750}
-        sizes="(min-width: 1024px) and (min-height: 640px) 60vw, 100vw"
-        className={`pointer-events-none absolute -right-[42%] top-[5%] -z-10 w-[130%] max-w-none origin-top-left -rotate-[7deg] ${look.blend}`}
-      />
-      <div className="flex items-start justify-between gap-6 text-sm font-medium">
-        <span>{look.host}</span>
-        <span aria-hidden className="text-2xl leading-none transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
-          ↗
-        </span>
-      </div>
-      <div className="mt-auto max-w-md pt-6">
-        <h2 className="text-2xl font-bold leading-tight sm:text-3xl poster:text-[clamp(1.25rem,min(2.2vw,3.4vh),3rem)]" style={wide}>
-          {copy.title}
-        </h2>
-        <p className="mt-3 text-base leading-relaxed opacity-90 poster:mt-2 poster:text-[clamp(0.8rem,1.8vh,1.35rem)]">{copy.text}</p>
-      </div>
-      <span
-        aria-hidden
-        style={wide}
-        className="pointer-events-none mt-6 -mb-[0.2em] -ml-[0.06em] block select-none whitespace-nowrap font-black leading-[0.78] tracking-[-0.05em] text-[clamp(4.5rem,min(17vw,24vh),15rem)] poster:mt-3 poster:text-[clamp(4rem,min(15vw,22vh),20rem)]"
-      >
-        {look.word}
-      </span>
-    </a>
-  )
-}
+const inline = "underline decoration-2 underline-offset-4 hover:no-underline"
 
 export function Home() {
   const { language, setLanguage } = useI18n()
@@ -288,13 +261,22 @@ export function Home() {
           className="flex h-full snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain p-3 [scrollbar-width:thin] poster:grid poster:snap-none poster:grid-cols-12 poster:grid-rows-[minmax(0,1fr)_minmax(0,1fr)] poster:overflow-visible poster:p-0"
         >
           {c.order.map((id, index) => (
-            <SiteTile key={id} id={id} copy={c.sites[id]} index={index} />
+            <Tile key={id} href={`https://${LOOK[id].host}`} label={LOOK[id].host} copy={c.sites[id]} look={LOOK[id]} index={index} className={PLACE[index]} />
           ))}
+          <Tile
+            href={SIMULATORS_PATH[language]}
+            label={`iplweb.pl${SIMULATORS_PATH[language]}`}
+            copy={c.sims}
+            look={SIM_LOOK}
+            index={3}
+            name="sim"
+            className="poster:col-span-3 poster:row-span-1"
+          />
 
           <section
             aria-label={c.aboutName}
-            style={{ animationDelay: "420ms" }}
-            className="tile-in flex flex-col overflow-y-auto bg-[#FFC52E] poster:col-span-7 poster:grid poster:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] poster:overflow-visible w-[85vw] max-w-[34rem] shrink-0 snap-start sm:w-[60vw] poster:w-auto poster:max-w-none"
+            style={{ animationDelay: "560ms" }}
+            className="tile-in flex flex-col overflow-y-auto bg-[#FFC52E] poster:col-span-6 poster:grid poster:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] poster:overflow-visible w-[85vw] max-w-[34rem] shrink-0 snap-start sm:w-[60vw] poster:w-auto poster:max-w-none"
           >
             <div className="relative h-[30%] min-h-40 shrink-0 poster:h-auto">
               <Image
