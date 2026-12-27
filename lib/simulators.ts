@@ -8,7 +8,7 @@ type Sim = { href: string; host: string; event: string; look: TileLook; copy: Ti
 export const SIMULATORS: Record<Language, { title: string; description: string; lead: string; back: string; switchTo: string; sims: Sim[] }> = {
   pl: {
     title: "Symulatory dla anestezjologii i intensywnej terapii",
-    description: "Bezpłatne symulatory w przeglądarce: pomiar rzutu serca (PiCCO, LiDCO, FloTrac i metody nieinwazyjne), rekrutacja pęcherzyków w ARDS, CRRT (CVVHDF z cytrynianem) oraz aparat do znieczulenia i przepływ świeżych gazów. Modele 3D, kardiomonitor, dźwięk.",
+    description: "Bezpłatne symulatory w przeglądarce: pomiar rzutu serca (PiCCO, LiDCO, FloTrac i metody nieinwazyjne), rekrutacja pęcherzyków w ARDS, CRRT (CVVHDF z cytrynianem), aparat do znieczulenia i przepływ świeżych gazów oraz igła podpajęczynówkowa na modelu kręgosłupa lędźwiowego. Modele 3D, kardiomonitor, dźwięk.",
     lead: "Do nauki, nie do leczenia. Działają w przeglądarce, bez konta.",
     back: "iplweb.pl",
     switchTo: "English",
@@ -57,11 +57,22 @@ export const SIMULATORS: Record<Language, { title: string; description: string; 
           image: "/images/sites/anest.webp",
         },
       },
+      {
+        href: "https://spinal.iplweb.pl",
+        host: "spinal.iplweb.pl",
+        event: "Symulator: igła podpajęczynówkowa",
+        look: { word: "PP", field: "bg-[#7A3FB8]", ink: "text-white", blend: "mix-blend-multiply grayscale opacity-50" },
+        copy: {
+          title: "Igła podpajęczynówkowa: kręgosłup lędźwiowy w 3D",
+          text: "Kręgi z atlasu anatomicznego, więzadła, worek oponowy, ogon koński i naczynia. Prowadzisz igłę i widzisz, co leży na jej torze i co widać z jej końca. Wygięcie pleców, skolioza, wyrośla kostne, skostniałe więzadła.",
+          image: "/images/sites/spinal.webp",
+        },
+      },
     ],
   },
   en: {
     title: "Simulators for anaesthesia and intensive care",
-    description: "Free browser simulators: cardiac output monitoring (PiCCO, LiDCO, FloTrac and non-invasive methods), alveolar recruitment in ARDS, CRRT (CVVHDF with citrate) and the anaesthesia machine with fresh gas flow. 3D models, bedside monitor, sound.",
+    description: "Free browser simulators: cardiac output monitoring (PiCCO, LiDCO, FloTrac and non-invasive methods), alveolar recruitment in ARDS, CRRT (CVVHDF with citrate), the anaesthesia machine with fresh gas flow, and a spinal needle on a model of the lumbar spine. 3D models, bedside monitor, sound.",
     lead: "For teaching, not for treatment. They run in the browser, no account needed.",
     back: "iplweb.pl",
     switchTo: "Polski",
@@ -108,6 +119,17 @@ export const SIMULATORS: Record<Language, { title: string; description: string; 
           title: "Anaesthesia machine: fresh gas flow",
           text: "Circle system, rotameters and a vaporizer. High, low and minimal flow, sevoflurane and desflurane: see how the inspired fraction lags behind the dial and where the gas goes. SpO₂ with sound.",
           image: "/images/sites/anest.webp",
+        },
+      },
+      {
+        href: "https://spinal.iplweb.pl/en/",
+        host: "spinal.iplweb.pl",
+        event: "Symulator: igła podpajęczynówkowa",
+        look: { word: "SPINAL", field: "bg-[#7A3FB8]", ink: "text-white", blend: "mix-blend-multiply grayscale opacity-50" },
+        copy: {
+          title: "Spinal needle: the lumbar spine in 3D",
+          text: "Vertebrae from an anatomical atlas, ligaments, dural sac, cauda equina and vessels. Guide the needle and see what lies in its path and what the tip sees. Back flexion, scoliosis, osteophytes, ossified ligaments.",
+          image: "/images/sites/spinal.webp",
         },
       },
     ],
