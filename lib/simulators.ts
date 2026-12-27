@@ -100,13 +100,13 @@ export const SIMULATORS: Record<Language, { title: string; description: string; 
         },
       },
       {
-        href: "https://anest.iplweb.pl",
+        href: "https://anest.iplweb.pl/en/",
         host: "anest.iplweb.pl",
         event: "Symulator: aparat do znieczulenia",
         look: { word: "FGF", field: "bg-[#0E8A5F]", ink: "text-white", blend: "mix-blend-multiply grayscale opacity-50" },
         copy: {
           title: "Anaesthesia machine: fresh gas flow",
-          text: "Circle system, rotameters and a vaporizer. High, low and minimal flow, sevoflurane and desflurane: see how the inspired fraction lags behind the dial and where the gas goes. SpO₂ with sound. Site in Polish.",
+          text: "Circle system, rotameters and a vaporizer. High, low and minimal flow, sevoflurane and desflurane: see how the inspired fraction lags behind the dial and where the gas goes. SpO₂ with sound.",
           image: "/images/sites/anest.webp",
         },
       },
