@@ -8,7 +8,7 @@ type Sim = { href: string; host: string; event: string; look: TileLook; copy: Ti
 export const SIMULATORS: Record<Language, { title: string; description: string; lead: string; back: string; switchTo: string; sims: Sim[] }> = {
   pl: {
     title: "Symulatory dla anestezjologii i intensywnej terapii",
-    description: "Bezpłatne symulatory w przeglądarce: pomiar rzutu serca (PiCCO, LiDCO, FloTrac i metody nieinwazyjne), rekrutacja pęcherzyków w ARDS oraz CRRT (CVVHDF z cytrynianem). Modele 3D, kardiomonitor, dźwięk.",
+    description: "Bezpłatne symulatory w przeglądarce: pomiar rzutu serca (PiCCO, LiDCO, FloTrac i metody nieinwazyjne), rekrutacja pęcherzyków w ARDS, CRRT (CVVHDF z cytrynianem) oraz aparat do znieczulenia i przepływ świeżych gazów. Modele 3D, kardiomonitor, dźwięk.",
     lead: "Do nauki, nie do leczenia. Działają w przeglądarce, bez konta.",
     back: "iplweb.pl",
     switchTo: "English",
@@ -46,11 +46,22 @@ export const SIMULATORS: Record<Language, { title: string; description: string; 
           image: "/images/sites/crrt.webp",
         },
       },
+      {
+        href: "https://anest.iplweb.pl",
+        host: "anest.iplweb.pl",
+        event: "Symulator: aparat do znieczulenia",
+        look: { word: "FGF", field: "bg-[#0E8A5F]", ink: "text-white", blend: "mix-blend-multiply grayscale opacity-50" },
+        copy: {
+          title: "Aparat do znieczulenia: przepływ świeżych gazów",
+          text: "Układ okrężny, rotametry i parownik. Wysokie, niskie i minimalne przepływy, sewofluran i desfluran: widzisz, jak frakcja wdechowa odstaje od nastawy i gdzie ucieka gaz. SpO₂ z dźwiękiem.",
+          image: "/images/sites/anest.webp",
+        },
+      },
     ],
   },
   en: {
     title: "Simulators for anaesthesia and intensive care",
-    description: "Free browser simulators: cardiac output monitoring (PiCCO, LiDCO, FloTrac and non-invasive methods), alveolar recruitment in ARDS and CRRT (CVVHDF with citrate). 3D models, bedside monitor, sound.",
+    description: "Free browser simulators: cardiac output monitoring (PiCCO, LiDCO, FloTrac and non-invasive methods), alveolar recruitment in ARDS, CRRT (CVVHDF with citrate) and the anaesthesia machine with fresh gas flow. 3D models, bedside monitor, sound.",
     lead: "For teaching, not for treatment. They run in the browser, no account needed.",
     back: "iplweb.pl",
     switchTo: "Polski",
@@ -86,6 +97,17 @@ export const SIMULATORS: Record<Language, { title: string; description: string; 
           title: "CRRT: CVVHDF with citrate",
           text: "Machine, filter and bags. Hyponatraemia, hypernatraemia, hyperkalaemia: change the bag composition and watch the patient respond on the charts. Audible alarms.",
           image: "/images/sites/crrt.webp",
+        },
+      },
+      {
+        href: "https://anest.iplweb.pl",
+        host: "anest.iplweb.pl",
+        event: "Symulator: aparat do znieczulenia",
+        look: { word: "FGF", field: "bg-[#0E8A5F]", ink: "text-white", blend: "mix-blend-multiply grayscale opacity-50" },
+        copy: {
+          title: "Anaesthesia machine: fresh gas flow",
+          text: "Circle system, rotameters and a vaporizer. High, low and minimal flow, sevoflurane and desflurane: see how the inspired fraction lags behind the dial and where the gas goes. SpO₂ with sound. Site in Polish.",
+          image: "/images/sites/anest.webp",
         },
       },
     ],
