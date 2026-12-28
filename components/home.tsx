@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { BookingLink } from "@/components/booking-link"
+import { Mark } from "@/components/brand-mark"
 import { ABOUT_PATH } from "@/lib/about"
 import { COMPANY, COMPANY_LINE } from "@/lib/company"
 import { languagePath, useI18n, type Language } from "@/lib/i18n"
@@ -31,7 +32,7 @@ type Copy = {
   close: string
   also: {
     custom: string
-    code: { title: string; links: { label: string; url: string }[] }
+    code: { title: string; links: string[] }
     talks: { title: string; links: { label: string; url: string }[] }
   }
   privacy: string
@@ -39,10 +40,8 @@ type Copy = {
   switchTo: string
 }
 
-const GITHUB = [
-  { label: "github.com/iplweb", url: "https://github.com/iplweb" },
-  { label: "github.com/mpasternak", url: "https://github.com/mpasternak" },
-]
+// Shown as buttons: the GitHub mark and the account name.
+const GITHUB = ["iplweb", "mpasternak", "fidmaa"]
 
 const TALKS = {
   django: "https://www.youtube.com/watch?v=qh13aUh-EEs",
@@ -182,6 +181,9 @@ const PLACE = [
 const SIM_LOOK = { word: "SIM", field: "bg-[#E5352B]", ink: "text-white", blend: "mix-blend-multiply grayscale opacity-45" }
 
 const inline = "underline decoration-2 underline-offset-4 hover:no-underline"
+// Square outline buttons on the yellow field, the same as on the "about me" page.
+const button =
+  "inline-flex items-center gap-[0.45em] border-2 border-black px-[0.6em] py-[0.25em] font-medium hover:bg-black hover:text-[#FFC52E] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-black"
 
 export function Home() {
   const { language, setLanguage } = useI18n()
@@ -293,25 +295,40 @@ export function Home() {
               <p className="max-w-md text-base leading-relaxed poster:text-[length:inherit]">{c.about}</p>
               <p className="mt-4 max-w-md text-base leading-relaxed poster:mt-[1.5vh] poster:text-[length:inherit]">{c.also.custom}</p>
               <div className="mt-6 grid max-w-md grid-cols-2 gap-6 text-sm poster:mt-[2vh] poster:text-[length:inherit]">
-                {[c.also.code, c.also.talks].map((group) => (
-                  <div key={group.title}>
-                    <p className="font-bold">{group.title}</p>
-                    <ul className="mt-2 space-y-2">
-                      {group.links.map(({ label, url }) => (
-                        <li key={url}>
-                          <a href={url} {...external} className={inline}>
-                            {label}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+                <div>
+                  <p className="font-bold">{c.also.code.title}</p>
+                  <ul className="mt-2 flex flex-wrap gap-[0.45em]">
+                    {c.also.code.links.map((name) => (
+                      <li key={name}>
+                        <a href={`https://github.com/${name}`} {...external} aria-label={`GitHub: ${name}`} className={button}>
+                          <Mark site="github" />
+                          {name}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <p className="font-bold">{c.also.talks.title}</p>
+                  <ul className="mt-2 space-y-2">
+                    {c.also.talks.links.map(({ label, url }) => (
+                      <li key={url}>
+                        <a href={url} {...external} className={inline}>
+                          {label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
               <div className="mt-auto pt-8 poster:pt-4">
-                <p style={wide} className="text-[clamp(2.25rem,4.2vw,4.5rem)] poster:text-[clamp(1.6rem,min(3.6vw,5.5vh),6rem)] font-black leading-[0.9] tracking-[-0.035em]">
-                  <Link href={ABOUT_PATH[language]} data-event="O mnie" className="group/name underline-offset-[0.12em] hover:underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-black">
-                    {c.aboutName}{" "}
+                <p style={wide} className="text-[clamp(1.5rem,6.5vw,2.5rem)] poster:text-[clamp(1.1rem,min(2.1vw,3.6vh),3.5rem)] font-black leading-none tracking-[-0.035em]">
+                  <Link
+                    href={ABOUT_PATH[language]}
+                    data-event="O mnie"
+                    className="group/name inline-flex items-center gap-[0.4em] bg-black px-[0.55em] py-[0.4em] text-[#FFC52E] transition-colors hover:bg-neutral-800 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-black"
+                  >
+                    {c.aboutName}
                     <span aria-hidden className="inline-block transition-transform duration-300 group-hover/name:translate-x-1">
                       →
                     </span>
