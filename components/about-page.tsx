@@ -49,7 +49,7 @@ export function AboutPage({ language }: { language: Language }) {
       <main className="flex min-h-0 flex-1 flex-col px-3 poster:px-5">
         <div className="grid min-h-0 flex-1 gap-3 sm:grid-cols-2 poster:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,4fr)] poster:grid-rows-2">
           <section className="tile-in flex flex-col bg-[#FFC52E] sm:col-span-2 poster:col-span-1 poster:row-span-2 poster:min-h-0">
-            <div className="relative h-64 shrink-0 poster:h-[38%]">
+            <div className="relative h-64 shrink-0 poster:h-[32%]">
               <Image
                 src="/images/michal-pasternak-photo.jpg"
                 alt=""
@@ -59,7 +59,8 @@ export function AboutPage({ language }: { language: Language }) {
                 className="object-cover object-[50%_22%] grayscale mix-blend-multiply"
               />
             </div>
-            <div className="flex flex-1 flex-col p-7 sm:p-10 poster:min-h-0 poster:p-[clamp(1.25rem,3vh,2.5rem)] poster:text-[clamp(0.8rem,1.7vh,1.3rem)]">
+            {/* On a low window the text scrolls inside the field instead of being cut by the page edge. */}
+            <div className="flex flex-1 flex-col p-7 sm:p-10 poster:min-h-0 poster:overflow-y-auto poster:p-[clamp(1.25rem,3vh,2.5rem)] poster:text-[clamp(0.8rem,1.7vh,1.3rem)]">
               <h1 style={wide} className="text-[clamp(2.25rem,9vw,4.5rem)] font-black leading-[0.9] tracking-[-0.035em] poster:text-[clamp(1.8rem,min(3.4vw,6vh),5.5rem)]">
                 {page.name}
               </h1>

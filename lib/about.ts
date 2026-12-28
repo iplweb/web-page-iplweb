@@ -34,10 +34,11 @@ export const ABOUT: Record<Language, About> = {
     name: "Michał Pasternak",
     role: "Systemy dla nauki i medycyny",
     description:
-      "Michał Pasternak, iplweb: systemy dla nauki i medycyny. Autor Bibliografii Publikacji Pracowników (BPP), wdrożenia DSpace dla uczelni, bezpłatne symulatory do nauki anestezjologii i intensywnej terapii.",
+      "Michał Pasternak, iplweb: systemy dla nauki i medycyny. Autor Bibliografii Publikacji Pracowników (BPP), wdrożenia DSpace dla uczelni, AI w medycynie, bezpłatne symulatory do nauki anestezjologii i intensywnej terapii.",
     paragraphs: [
       "Pod marką iplweb piszę i utrzymuję systemy dla uczelni, bibliotek i szpitali: od pomysłu, przez wdrożenie, po lata utrzymania.",
-      "Po godzinach buduję bezpłatne symulatory do nauki anestezjologii i intensywnej terapii. Szukam ludzi do współpracy i uwag.",
+      "Zajmuję się też sztuczną inteligencją w medycynie: przetwarzaniem tekstów medycznych i wsparciem decyzji w anestezjologii i intensywnej terapii.",
+      "Po godzinach buduję bezpłatne symulatory do nauki anestezjologii i intensywnej terapii. Uwagi mile widziane.",
     ],
     book: "Umów spotkanie",
     close: "Zamknij",
@@ -95,10 +96,11 @@ export const ABOUT: Record<Language, About> = {
     name: "Michał Pasternak",
     role: "Systems for science and medicine",
     description:
-      "Michał Pasternak, iplweb (Poland): systems for science and medicine. Author of the Employee Publications Bibliography (BPP), DSpace repositories for universities, free simulators for teaching anaesthesia and intensive care.",
+      "Michał Pasternak, iplweb (Poland): systems for science and medicine. Author of the Employee Publications Bibliography (BPP), DSpace repositories for universities, AI in medicine, free simulators for teaching anaesthesia and intensive care.",
     paragraphs: [
       "Under the iplweb name I write and maintain systems for universities, libraries and hospitals: from the idea, through implementation, to years of maintenance.",
-      "After hours I build free simulators for teaching anaesthesia and intensive care. I am looking for people to work with and for remarks.",
+      "I also work on AI in medicine: medical text processing and decision support in anaesthesiology and intensive care.",
+      "After hours I build free simulators for teaching anaesthesia and intensive care. Remarks are welcome.",
     ],
     book: "Book a call",
     close: "Close",
