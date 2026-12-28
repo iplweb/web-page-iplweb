@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { BookingLink } from "@/components/booking-link"
+import { ABOUT_PATH } from "@/lib/about"
 import { COMPANY, COMPANY_LINE } from "@/lib/company"
 import { languagePath, useI18n, type Language } from "@/lib/i18n"
 import { PRIVACY_PATH } from "@/lib/privacy"
@@ -278,7 +279,8 @@ export function Home() {
             style={{ animationDelay: "560ms" }}
             className="tile-in flex flex-col overflow-y-auto bg-[#FFC52E] poster:col-span-6 poster:grid poster:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] poster:overflow-visible w-[85vw] max-w-[34rem] shrink-0 snap-start sm:w-[60vw] poster:w-auto poster:max-w-none"
           >
-            <div className="relative h-[30%] min-h-40 shrink-0 poster:h-auto">
+            {/* The photo and the name lead to the "about me" page; the photo repeats the name link, so it stays out of the tab order. */}
+            <Link href={ABOUT_PATH[language]} tabIndex={-1} aria-hidden className="relative block h-[30%] min-h-40 shrink-0 poster:h-auto">
               <Image
                 src="/images/michal-pasternak-photo.jpg"
                 alt=""
@@ -286,7 +288,7 @@ export function Home() {
                 sizes="(min-width: 1024px) and (min-height: 640px) 20vw, (min-width: 640px) 33vw, 100vw"
                 className="object-cover object-[50%_22%] grayscale mix-blend-multiply"
               />
-            </div>
+            </Link>
             <div className="flex flex-1 flex-col p-7 sm:p-10 poster:min-h-0 poster:p-[clamp(1.25rem,3vh,2.5rem)] poster:text-[clamp(0.78rem,1.6vh,1.3rem)]">
               <p className="max-w-md text-base leading-relaxed poster:text-[length:inherit]">{c.about}</p>
               <p className="mt-4 max-w-md text-base leading-relaxed poster:mt-[1.5vh] poster:text-[length:inherit]">{c.also.custom}</p>
@@ -308,7 +310,12 @@ export function Home() {
               </div>
               <div className="mt-auto pt-8 poster:pt-4">
                 <p style={wide} className="text-[clamp(2.25rem,4.2vw,4.5rem)] poster:text-[clamp(1.6rem,min(3.6vw,5.5vh),6rem)] font-black leading-[0.9] tracking-[-0.035em]">
-                  {c.aboutName}
+                  <Link href={ABOUT_PATH[language]} data-event="O mnie" className="group/name underline-offset-[0.12em] hover:underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-black">
+                    {c.aboutName}{" "}
+                    <span aria-hidden className="inline-block transition-transform duration-300 group-hover/name:translate-x-1">
+                      →
+                    </span>
+                  </Link>
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-base font-medium poster:hidden">
                   <BookingLink labels={labels} className="bg-black px-4 py-2 text-[#FFC52E]">
