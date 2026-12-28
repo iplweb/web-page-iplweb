@@ -35,7 +35,6 @@ type Copy = {
     talks: { title: string; links: { label: string; url: string }[] }
   }
   privacy: string
-  status: string
   switchTo: string
 }
 
@@ -92,7 +91,6 @@ const COPY: Record<Language, Copy> = {
       },
     },
     privacy: "Polityka prywatności",
-    status: "Status usług",
     switchTo: "English",
   },
   en: {
@@ -138,7 +136,6 @@ const COPY: Record<Language, Copy> = {
       },
     },
     privacy: "Privacy policy",
-    status: "Service status",
     switchTo: "Polski",
   },
 }
@@ -343,9 +340,6 @@ export function Home() {
                     <Link href={PRIVACY_PATH[language]} className="underline underline-offset-4">
                       {c.privacy}
                     </Link>
-                    <a href="https://status.iplweb.pl" {...external} className="underline underline-offset-4">
-                      {c.status}
-                    </a>
                   </p>
                 </div>
               </div>
@@ -363,9 +357,6 @@ export function Home() {
           <Link href={PRIVACY_PATH[language]} className="hover:text-black">
             {c.privacy}
           </Link>
-          <a href="https://status.iplweb.pl" {...external} className="hover:text-black">
-            {c.status}
-          </a>
         </p>
       </footer>
     </div>
