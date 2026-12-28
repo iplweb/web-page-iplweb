@@ -11,6 +11,15 @@ export const PROFILES = {
   x: { label: "x.com/mpasternak79", url: "https://x.com/mpasternak79" },
 }
 
+// Buttons under the text: an icon and the account name. `event` only where site-events.tsx
+// does not count the click by itself (it counts GitHub links).
+export const ACCOUNTS: { site: "github" | "x"; name: string; url: string; event?: string }[] = [
+  { site: "github", name: "mpasternak", url: PROFILES.github.url },
+  { site: "github", name: "iplweb", url: "https://github.com/iplweb" },
+  { site: "github", name: "fidmaa", url: "https://github.com/fidmaa" },
+  { site: "x", name: "mpasternak79", url: PROFILES.x.url, event: "O mnie: X" },
+]
+
 // `event`: the name counted in Vercel Web Analytics, the same in both languages.
 type Way = { href: string; label: string; event: string; look: TileLook; copy: TileCopy }
 
