@@ -9,7 +9,7 @@ import { SIMULATORS, SIMULATORS_PATH } from "@/lib/simulators"
 // lib/i18n is a client module, so its languagePath() cannot be called from this server component.
 const home = (language: Language) => (language === "en" ? "/en" : "/")
 
-// The simulators: poster tiles side by side, same language of form as the home page.
+// The simulators: poster tiles in three columns and two rows (six sites), same language of form as the home page.
 export function SimulatorsPage({ language }: { language: Language }) {
   const page = SIMULATORS[language]
   const other: Language = language === "pl" ? "en" : "pl"
@@ -30,9 +30,9 @@ export function SimulatorsPage({ language }: { language: Language }) {
       </header>
       <main className="flex min-h-0 flex-1 flex-col px-3 poster:px-5">
         <h1 className="sr-only">{page.title}</h1>
-        <div className="grid min-h-0 flex-1 gap-3 poster:grid-cols-5">
+        <div className="grid min-h-0 flex-1 gap-3 sm:grid-cols-2 poster:grid-cols-3 poster:grid-rows-2">
           {page.sims.map((sim, index) => (
-            <Tile key={sim.host} href={sim.href} label={sim.host} copy={sim.copy} look={sim.look} index={index} event={sim.event} className="!w-auto !max-w-none min-h-[70vh] poster:min-h-0" />
+            <Tile key={sim.host} href={sim.href} label={sim.host} copy={sim.copy} look={sim.look} index={index} event={sim.event} compact className="!w-auto !max-w-none min-h-[60vh] poster:min-h-0" />
           ))}
         </div>
       </main>
