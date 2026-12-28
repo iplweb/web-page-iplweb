@@ -8,7 +8,7 @@ type Sim = { href: string; host: string; event: string; look: TileLook; copy: Ti
 export const SIMULATORS: Record<Language, { title: string; description: string; lead: string; back: string; switchTo: string; sims: Sim[] }> = {
   pl: {
     title: "Symulatory dla anestezjologii i intensywnej terapii",
-    description: "Bezpłatne symulatory w przeglądarce: pomiar rzutu serca (PiCCO, LiDCO, FloTrac i metody nieinwazyjne), rekrutacja pęcherzyków w ARDS, CRRT (CVVHDF z cytrynianem), aparat do znieczulenia i przepływ świeżych gazów oraz igła podpajęczynówkowa na modelu kręgosłupa lędźwiowego. Modele 3D, kardiomonitor, dźwięk.",
+    description: "Bezpłatne symulatory w przeglądarce: pomiar rzutu serca (PiCCO, LiDCO, FloTrac i metody nieinwazyjne), rekrutacja pęcherzyków w ARDS, CRRT (CVVHDF z cytrynianem), aparat do znieczulenia i przepływ świeżych gazów, igła podpajęczynówkowa na modelu kręgosłupa lędźwiowego oraz wkłucie podobojczykowe bez USG. Modele 3D, kardiomonitor, dźwięk.",
     lead: "Do nauki, nie do leczenia. Działają w przeglądarce, bez konta.",
     back: "iplweb.pl",
     switchTo: "English",
@@ -68,11 +68,22 @@ export const SIMULATORS: Record<Language, { title: string; description: string; 
           image: "/images/sites/spinal.webp",
         },
       },
+      {
+        href: "https://cvc.iplweb.pl",
+        host: "cvc.iplweb.pl",
+        event: "Symulator: wkłucie podobojczykowe",
+        look: { word: "CVC", field: "bg-[#B4531F]", ink: "text-white", blend: "mix-blend-multiply grayscale opacity-50" },
+        copy: {
+          title: "Wkłucie podobojczykowe bez USG: okolica podobojczykowa w 3D",
+          text: "Obojczyk, żebra, żyła i tętnica podobojczykowa, opłucna, mięśnie i skóra z atlasu anatomicznego. Prowadzisz igłę ze strzykawką i widzisz, co leży na jej torze, co się aspiruje i co widać z jej końca.",
+          image: "/images/sites/cvc.webp",
+        },
+      },
     ],
   },
   en: {
     title: "Simulators for anaesthesia and intensive care",
-    description: "Free browser simulators: cardiac output monitoring (PiCCO, LiDCO, FloTrac and non-invasive methods), alveolar recruitment in ARDS, CRRT (CVVHDF with citrate), the anaesthesia machine with fresh gas flow, and a spinal needle on a model of the lumbar spine. 3D models, bedside monitor, sound.",
+    description: "Free browser simulators: cardiac output monitoring (PiCCO, LiDCO, FloTrac and non-invasive methods), alveolar recruitment in ARDS, CRRT (CVVHDF with citrate), the anaesthesia machine with fresh gas flow, a spinal needle on a model of the lumbar spine, and landmark-guided subclavian vein puncture. 3D models, bedside monitor, sound.",
     lead: "For teaching, not for treatment. They run in the browser, no account needed.",
     back: "iplweb.pl",
     switchTo: "Polski",
@@ -130,6 +141,17 @@ export const SIMULATORS: Record<Language, { title: string; description: string; 
           title: "Spinal needle: the lumbar spine in 3D",
           text: "Vertebrae from an anatomical atlas, ligaments, dural sac, cauda equina and vessels. Guide the needle and see what lies in its path and what the tip sees. Back flexion, scoliosis, osteophytes, ossified ligaments.",
           image: "/images/sites/spinal.webp",
+        },
+      },
+      {
+        href: "https://cvc.iplweb.pl/en/",
+        host: "cvc.iplweb.pl",
+        event: "Symulator: wkłucie podobojczykowe",
+        look: { word: "CVC", field: "bg-[#B4531F]", ink: "text-white", blend: "mix-blend-multiply grayscale opacity-50" },
+        copy: {
+          title: "Subclavian line without ultrasound: the infraclavicular region in 3D",
+          text: "Clavicle, ribs, subclavian vein and artery, pleura, muscles and skin from an anatomical atlas. Guide the needle and syringe and see what lies in its path, what you aspirate and what the tip sees.",
+          image: "/images/sites/cvc.webp",
         },
       },
     ],
