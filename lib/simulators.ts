@@ -74,7 +74,7 @@ export const SIMULATORS: Record<Language, { title: string; description: string; 
         event: "Symulator: wkłucie podobojczykowe",
         look: { word: "CVC", field: "bg-[#B4531F]", ink: "text-white", blend: "mix-blend-multiply grayscale opacity-50" },
         copy: {
-          title: "Wkłucie podobojczykowe bez USG: okolica podobojczykowa w 3D",
+          title: "Wkłucie podobojczykowe bez USG",
           text: "Obojczyk, żebra, żyła i tętnica podobojczykowa, opłucna, mięśnie i skóra z atlasu anatomicznego. Prowadzisz igłę ze strzykawką i widzisz, co leży na jej torze, co się aspiruje i co widać z jej końca.",
           image: "/images/sites/cvc.webp",
         },
@@ -149,7 +149,7 @@ export const SIMULATORS: Record<Language, { title: string; description: string; 
         event: "Symulator: wkłucie podobojczykowe",
         look: { word: "CVC", field: "bg-[#B4531F]", ink: "text-white", blend: "mix-blend-multiply grayscale opacity-50" },
         copy: {
-          title: "Subclavian line without ultrasound: the infraclavicular region in 3D",
+          title: "Subclavian line without ultrasound",
           text: "Clavicle, ribs, subclavian vein and artery, pleura, muscles and skin from an anatomical atlas. Guide the needle and syringe and see what lies in its path, what you aspirate and what the tip sees.",
           image: "/images/sites/cvc.webp",
         },
