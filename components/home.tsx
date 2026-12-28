@@ -5,7 +5,6 @@ import Image from "next/image"
 import Link from "next/link"
 import { BookingLink } from "@/components/booking-link"
 import { Mark } from "@/components/brand-mark"
-import { ABOUT_PATH } from "@/lib/about"
 import { COMPANY, COMPANY_LINE } from "@/lib/company"
 import { languagePath, useI18n, type Language } from "@/lib/i18n"
 import { PRIVACY_PATH } from "@/lib/privacy"
@@ -32,7 +31,7 @@ type Copy = {
   close: string
   also: {
     custom: string
-    code: { title: string; links: string[] }
+    profiles: string
     talks: { title: string; links: { label: string; url: string }[] }
   }
   privacy: string
@@ -42,6 +41,7 @@ type Copy = {
 
 // Shown as buttons: the GitHub mark and the account name.
 const GITHUB = ["iplweb", "mpasternak", "fidmaa"]
+const X_ACCOUNT = "mpasternak79"
 
 const TALKS = {
   django: "https://www.youtube.com/watch?v=qh13aUh-EEs",
@@ -77,12 +77,12 @@ const COPY: Record<Language, Copy> = {
     order: ["bpp", "dspace", "ai"],
     aboutName: "Michał Pasternak",
     about:
-      "Pod marką iplweb prowadzę działalność informatyczną: systemy dla instytucji naukowych i bibliotek oraz rozwiązania IT dla medycyny, zwłaszcza anestezjologii.",
+      "Pod marką iplweb prowadzę działalność informatyczną: systemy dla instytucji naukowych i bibliotek oraz rozwiązania IT i sztuczną inteligencję dla medycyny, zwłaszcza anestezjologii.",
     book: "Umów spotkanie",
     close: "Zamknij",
     also: {
       custom: "Piszę też oprogramowanie na zamówienie: od pomysłu po lata utrzymania.",
-      code: { title: "Otwarty kod", links: GITHUB },
+      profiles: "Otwarty kod i profil na X",
       talks: {
         title: "Wystąpienia (przed erą AI)",
         links: [
@@ -123,12 +123,12 @@ const COPY: Record<Language, Copy> = {
     order: ["bpp", "dspace", "ai"],
     aboutName: "Michał Pasternak",
     about:
-      "Under the iplweb name I run a software business in Poland: systems for research institutions and libraries, and IT for medicine, especially anaesthesiology.",
+      "Under the iplweb name I run a software business in Poland: systems for research institutions and libraries, and IT and AI for medicine, especially anaesthesiology.",
     book: "Book a call",
     close: "Close",
     also: {
       custom: "I also write custom software, from the first idea to years of maintenance.",
-      code: { title: "Open source", links: GITHUB },
+      profiles: "Open source and X profile",
       talks: {
         title: "Talks (before the AI era)",
         links: [
@@ -281,8 +281,7 @@ export function Home() {
             style={{ animationDelay: "560ms" }}
             className="tile-in flex flex-col overflow-y-auto bg-[#FFC52E] poster:col-span-6 poster:grid poster:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] poster:overflow-visible w-[85vw] max-w-[34rem] shrink-0 snap-start sm:w-[60vw] poster:w-auto poster:max-w-none"
           >
-            {/* The photo and the name lead to the "about me" page; the photo repeats the name link, so it stays out of the tab order. */}
-            <Link href={ABOUT_PATH[language]} tabIndex={-1} aria-hidden className="relative block h-[30%] min-h-40 shrink-0 poster:h-auto">
+            <div className="relative h-[30%] min-h-40 shrink-0 poster:h-auto">
               <Image
                 src="/images/michal-pasternak-photo.jpg"
                 alt=""
@@ -290,49 +289,41 @@ export function Home() {
                 sizes="(min-width: 1024px) and (min-height: 640px) 20vw, (min-width: 640px) 33vw, 100vw"
                 className="object-cover object-[50%_22%] grayscale mix-blend-multiply"
               />
-            </Link>
-            <div className="flex flex-1 flex-col p-7 sm:p-10 poster:min-h-0 poster:p-[clamp(1.25rem,3vh,2.5rem)] poster:text-[clamp(0.78rem,1.6vh,1.3rem)]">
+            </div>
+            <div className="flex flex-1 flex-col p-7 sm:p-10 poster:min-h-0 poster:p-[clamp(1.25rem,3vh,2.5rem)] poster:text-[clamp(0.76rem,1.55vh,1.3rem)]">
               <p className="max-w-md text-base leading-relaxed poster:text-[length:inherit]">{c.about}</p>
               <p className="mt-4 max-w-md text-base leading-relaxed poster:mt-[1.5vh] poster:text-[length:inherit]">{c.also.custom}</p>
-              <div className="mt-6 grid max-w-md grid-cols-2 gap-6 text-sm poster:mt-[2vh] poster:text-[length:inherit]">
-                <div>
-                  <p className="font-bold">{c.also.code.title}</p>
-                  <ul className="mt-2 flex flex-wrap gap-[0.45em]">
-                    {c.also.code.links.map((name) => (
-                      <li key={name}>
-                        <a href={`https://github.com/${name}`} {...external} aria-label={`GitHub: ${name}`} className={button}>
-                          <Mark site="github" />
-                          {name}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <p className="font-bold">{c.also.talks.title}</p>
-                  <ul className="mt-2 space-y-2">
-                    {c.also.talks.links.map(({ label, url }) => (
-                      <li key={url}>
-                        <a href={url} {...external} className={inline}>
-                          {label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              <ul aria-label={c.also.profiles} className="mt-6 flex max-w-md flex-wrap gap-[0.45em] text-sm poster:mt-[1.4vh] poster:text-[length:inherit]">
+                {GITHUB.map((name) => (
+                  <li key={name}>
+                    <a href={`https://github.com/${name}`} {...external} aria-label={`GitHub: ${name}`} className={button}>
+                      <Mark site="github" />
+                      {name}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a href={`https://x.com/${X_ACCOUNT}`} {...external} data-event="X" aria-label={`X: ${X_ACCOUNT}`} className={button}>
+                    <Mark site="x" />
+                    {X_ACCOUNT}
+                  </a>
+                </li>
+              </ul>
+              <div className="mt-5 max-w-md text-sm poster:mt-[1.3vh] poster:text-[length:inherit]">
+                <p className="font-bold">{c.also.talks.title}</p>
+                <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2 poster:mt-[0.5vh] poster:gap-y-[0.4vh]">
+                  {c.also.talks.links.map(({ label, url }) => (
+                    <li key={url}>
+                      <a href={url} {...external} className={inline}>
+                        {label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <div className="mt-auto pt-8 poster:pt-4">
-                <p style={wide} className="text-[clamp(1.5rem,6.5vw,2.5rem)] poster:text-[clamp(1.1rem,min(2.1vw,3.6vh),3.5rem)] font-black leading-none tracking-[-0.035em]">
-                  <Link
-                    href={ABOUT_PATH[language]}
-                    data-event="O mnie"
-                    className="group/name inline-flex items-center gap-[0.4em] bg-black px-[0.55em] py-[0.4em] text-[#FFC52E] transition-colors hover:bg-neutral-800 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-black"
-                  >
-                    {c.aboutName}
-                    <span aria-hidden className="inline-block transition-transform duration-300 group-hover/name:translate-x-1">
-                      →
-                    </span>
-                  </Link>
+              <div className="mt-auto pt-8 poster:pt-[1vh]">
+                <p style={wide} className="text-[clamp(2.25rem,4.2vw,4.5rem)] poster:whitespace-nowrap poster:text-[clamp(1.2rem,min(2.4vw,4.2vh),4.5rem)] font-black leading-[0.9] tracking-[-0.035em]">
+                  {c.aboutName}
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-base font-medium poster:hidden">
                   <BookingLink labels={labels} className="bg-black px-4 py-2 text-[#FFC52E]">
