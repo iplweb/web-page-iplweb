@@ -5,10 +5,12 @@ export const SIMULATORS_PATH: Record<Language, string> = { pl: "/symulatory", en
 
 type Sim = { href: string; host: string; event: string; look: TileLook; copy: TileCopy }
 
-export const SIMULATORS: Record<Language, { title: string; description: string; lead: string; back: string; switchTo: string; sims: Sim[] }> = {
+export const SIMULATORS: Record<Language, { title: string; description: string; card: string; lead: string; back: string; switchTo: string; sims: Sim[] }> = {
   pl: {
     title: "Symulatory dla anestezjologii i intensywnej terapii",
     description: "Bezpłatne symulatory w przeglądarce: pomiar rzutu serca (PiCCO, LiDCO, FloTrac i metody nieinwazyjne), rekrutacja pęcherzyków w ARDS, CRRT (CVVHDF z cytrynianem), aparat do znieczulenia i przepływ świeżych gazów, igła podpajęczynówkowa na modelu kręgosłupa lędźwiowego oraz wkłucie podobojczykowe bez USG. Modele 3D, kardiomonitor, dźwięk.",
+    // Link preview text: short, because X and Facebook cut it after two lines.
+    card: "Bezpłatne symulatory w przeglądarce: rzut serca, ARDS, CRRT, aparat do znieczulenia, igła podpajęczynówkowa i wkłucie podobojczykowe. Do nauki, nie do leczenia.",
     lead: "Do nauki, nie do leczenia. Działają w przeglądarce, bez konta.",
     back: "iplweb.pl",
     switchTo: "English",
@@ -84,6 +86,7 @@ export const SIMULATORS: Record<Language, { title: string; description: string; 
   en: {
     title: "Simulators for anaesthesia and intensive care",
     description: "Free browser simulators: cardiac output monitoring (PiCCO, LiDCO, FloTrac and non-invasive methods), alveolar recruitment in ARDS, CRRT (CVVHDF with citrate), the anaesthesia machine with fresh gas flow, a spinal needle on a model of the lumbar spine, and landmark-guided subclavian vein puncture. 3D models, bedside monitor, sound.",
+    card: "Free browser simulators: cardiac output, ARDS, CRRT, the anaesthesia machine, a spinal needle and subclavian vein puncture. For teaching, not for treatment.",
     lead: "For teaching, not for treatment. They run in the browser, no account needed.",
     back: "iplweb.pl",
     switchTo: "Polski",
